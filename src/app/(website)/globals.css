@@ -19,6 +19,7 @@
 @layer base {
   :root {
     --header: 72px;
+    --ease-menu: cubic-bezier(0.22, 1, 0.36, 1);
     @media (width >= 48rem) {
       --header: 88px;
     }
@@ -77,20 +78,173 @@
   .header-cta {
     @apply bg-green text-white transition-colors hover:bg-green-deep;
   }
-  /* Menu ponsel terbuka: tombol daftar sudah ada di dalam panel. */
-  .site-header:has(.menu-toggle[aria-expanded='true']) .header-cta {
-    display: none !important;
+  /* Menu ponsel: header dan panelnya menjadi satu bidang hijau. */
+  .site-header:has(.menu-toggle[aria-expanded='true']) {
+    --accent: var(--color-gold-soft);
+    @apply bg-green-deep text-white shadow-none;
+    .header-cta {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .logo-dark {
+      opacity: 0;
+    }
+    .logo-light {
+      opacity: 1;
+    }
+  }
+  /* Logo dan ikon berganti warna tepat saat tepi panel lewat, supaya tidak bertumpuk. */
+  .site-header:has(.menu-toggle[aria-expanded='true']) {
+    &,
+    :is(.logo-dark, .logo-light, .header-cta) {
+      transition-duration: 0.04s;
+    }
+  }
+  .site-header[data-closing] {
+    transition:
+      background-color 0s,
+      color 0.05s 0.18s;
+    :is(.logo-dark, .logo-light) {
+      transition: opacity 0.05s 0.18s;
+    }
+    .header-cta {
+      transition: opacity 0.12s 0.18s;
+    }
+  }
+  .menu-toggle,
+  .menu-panel :is(a, button) {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  /* Dua garis yang bertemu menjadi silang. */
+  .menu-icon {
+    @apply relative block h-3 w-6;
+    &::before,
+    &::after {
+      content: '';
+      @apply absolute inset-x-0 h-0.5 rounded-full bg-current;
+      transition: transform 0.32s var(--ease-menu);
+    }
+    &::before {
+      top: 0;
+    }
+    &::after {
+      bottom: 0;
+    }
+  }
+  .menu-toggle:active .menu-icon {
+    scale: 0.88;
+  }
+  [aria-expanded='true'] > .menu-icon {
+    &::before {
+      transform: translateY(5px) rotate(45deg);
+    }
+    &::after {
+      transform: translateY(-5px) rotate(-45deg);
+    }
+  }
+  .menu-panel {
+    @apply fixed inset-0 -z-1 bg-green-deep pt-(--header) text-white;
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+    /* Menutup lebih cepat daripada membuka. */
+    transition:
+      clip-path 0.24s cubic-bezier(0.4, 0, 0.6, 1),
+      visibility 0s 0.24s;
+    &[data-open] {
+      clip-path: inset(0);
+      visibility: visible;
+      transition: clip-path 0.38s var(--ease-menu);
+    }
+  }
+  .menu-scroll {
+    @apply flex h-full flex-col overflow-y-auto overscroll-contain px-5 md:px-8;
+  }
+  .menu-list {
+    @apply pt-3 pb-6;
+  }
+  .menu-item {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.16s,
+      transform 0s 0.24s;
+    [data-open] & {
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity 0.3s calc(60ms + var(--i) * 35ms),
+        transform 0.42s var(--ease-menu) calc(60ms + var(--i) * 35ms);
+    }
+  }
+  .menu-row {
+    min-height: clamp(3.5rem, 9.4svh, 5rem);
+    font-size: clamp(2rem, 4.4svh, 2.375rem);
+    @apply leading-none tracking-[-0.018em];
+    transition:
+      opacity 0.25s,
+      color 0.15s;
+  }
+  /* Satu bagian terbuka: yang lain meredup supaya mata langsung ke isinya. */
+  .menu-list[data-focus] > .menu-item:not([data-current]) > .menu-row {
+    opacity: 0.6;
+  }
+  .menu-caret {
+    opacity: 0.7;
+    transition: transform 0.32s var(--ease-menu);
+    [aria-expanded='true'] > & {
+      transform: rotate(180deg);
+    }
+  }
+  .menu-sub {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.32s var(--ease-menu),
+      opacity 0.2s;
+    > ul {
+      min-height: 0;
+      overflow: hidden;
+    }
+    [data-current] > & {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+  }
+  .menu-link {
+    transition: color 0.15s;
+  }
+  .menu-row:active,
+  .menu-link:active {
+    opacity: 1 !important;
+    color: var(--color-gold-soft);
   }
   .menu-foot {
-    @apply mt-auto bg-paper pt-4 pb-[max(0.75rem,env(safe-area-inset-bottom))];
+    @apply mt-auto bg-green-deep pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:flex md:items-center md:justify-between md:py-5;
+  }
+  .menu-pair > :last-child {
+    background: linear-gradient(rgb(255 255 255 / 0.28), rgb(255 255 255 / 0.28)) left center / 1px 1.25rem no-repeat;
   }
   /* Tombolnya menempel di bawah, kecuali di layar pendek (ponsel dimiringkan). */
   @media (height >= 32rem) {
-    .menu-panel {
-      scroll-padding-bottom: 14rem;
+    .menu-scroll {
+      scroll-padding-bottom: 9.5rem;
     }
     .menu-foot {
-      @apply sticky bottom-0 shadow-[0_-1px_0_var(--color-line)] max-md:-mx-5 max-md:px-5;
+      @apply sticky bottom-0;
+      /* Isi yang digulir memudar di balik tombol. */
+      &::before {
+        content: '';
+        @apply pointer-events-none absolute inset-x-0 bottom-full h-8 bg-linear-to-t from-green-deep to-transparent;
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .menu-icon::before,
+    .menu-icon::after {
+      transition-duration: 0.01s !important;
+      transition-delay: 0s !important;
     }
   }
   .logo-dark,

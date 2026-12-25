@@ -1,8 +1,8 @@
 'use client'
 
-import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react'
+import { ArrowRight, ChevronDown } from 'lucide-react'
 import { usePathname } from 'next/navigation'
-import { useEffect, useRef, useState } from 'react'
+import { type CSSProperties, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { CMSLink } from '@/components/CMSLink'
 import { Media } from '@/components/Media'
 import { LoginButton } from '@/components/LoginButton'
@@ -139,83 +139,138 @@ function NavPanel({ item, path, animate, onNavigate }: { item: NavItem; path: st
 
 type MobileProps = { items: NavItem[]; cta: LinkField; login: Site['login']; whatsapp: LinkField }
 
+/**
+ * Menu ponsel: satu bidang hijau turun dari atas layar, di belakang logo dan tombol menu.
+ * Panel selalu ada di halaman dan digerakkan lewat CSS (.menu-panel), jadi buka dan tutupnya
+ * sama-sama halus dan bisa dibalik di tengah gerakan.
+ */
 export function MobileNav({ items, cta, login, whatsapp }: MobileProps) {
   const path = useCurrentPath()
+  const id = useId()
   const [open, setOpen] = useState(false)
+  const [section, setSection] = useState<string | null>(null)
+  const root = useRef<HTMLDivElement>(null)
+  const panel = useRef<HTMLDivElement>(null)
+
+  const toggle = () => {
+    if (!open) {
+      // Bagian yang sedang dibaca langsung terbuka.
+      setSection(items.find((item) => item.children && isActive(item, path))?.label ?? null)
+      panel.current?.scrollTo(0, 0)
+    }
+    setOpen(!open)
+  }
 
   useEffect(() => setOpen(false), [path])
-  // Layar melebar ke ukuran desktop (tablet diputar): tutup, supaya halaman tidak tetap terkunci.
-  useEffect(() => {
+  useLayoutEffect(() => {
+    if (!open) return
+    const page = document.querySelectorAll<HTMLElement>('main, footer')
+    document.body.style.overflow = 'hidden'
+    page.forEach((part) => (part.inert = true))
+
+    const header = root.current?.closest('header')
+    // Tautan apa pun di header, termasuk logo dan halaman yang sedang dibuka, menutup menu.
+    header?.removeAttribute('data-closing')
+    const follow = (event: MouseEvent) => (event.target as Element).closest('a') && setOpen(false)
+    header?.addEventListener('click', follow)
+
+    // Layar melebar ke ukuran desktop (tablet diputar): tutup, supaya halaman tidak tetap terkunci.
     const desktop = matchMedia('(width >= 64rem)')
-    const close = () => desktop.matches && setOpen(false)
-    desktop.addEventListener('change', close)
-    return () => desktop.removeEventListener('change', close)
-  }, [])
-  useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
+    const widen = () => desktop.matches && setOpen(false)
+    desktop.addEventListener('change', widen)
+
+    // CloseWatcher menangkap tombol kembali Android dan Esc; peramban lain cukup Esc.
+    const Watcher = (window as { CloseWatcher?: new () => { onclose: (() => void) | null; destroy(): void } }).CloseWatcher
+    const watcher = Watcher && new Watcher()
+    if (watcher) watcher.onclose = () => setOpen(false)
     const key = (event: KeyboardEvent) => event.key === 'Escape' && setOpen(false)
     document.addEventListener('keydown', key)
     return () => {
       document.body.style.overflow = ''
+      page.forEach((part) => (part.inert = false))
+      desktop.removeEventListener('change', widen)
       document.removeEventListener('keydown', key)
+      header?.removeEventListener('click', follow)
+      watcher?.destroy()
+      // Selama panel naik, warna header menunggu sampai tepi panel melewatinya.
+      header?.setAttribute('data-closing', '')
+      setTimeout(() => header?.removeAttribute('data-closing'), 280)
     }
   }, [open])
 
   return (
-    <div className="flex h-full lg:hidden">
+    <div ref={root} className="flex h-full lg:hidden">
       <button
         type="button"
-        className="menu-toggle grid w-14 cursor-pointer place-items-center md:w-20"
+        className="menu-toggle grid w-16 cursor-pointer place-items-center md:w-[5.5rem]"
         aria-expanded={open}
+        aria-controls={id}
         aria-label={open ? 'Tutup menu' : 'Buka menu'}
-        onClick={() => setOpen(!open)}
+        onClick={toggle}
       >
-        {open ? <X aria-hidden /> : <Menu aria-hidden />}
+        <span aria-hidden className="menu-icon" />
       </button>
-      {open && (
-        <nav aria-label="Menu utama" className="menu-panel fixed inset-x-0 top-(--header) bottom-0 flex flex-col overflow-y-auto border-t border-line bg-paper px-5 text-ink md:px-8">
-          <div className="pb-6">
-          {items.map((item) =>
-            item.url ? (
-              <CMSLink
-                key={item.label}
-                link={{ label: item.label, url: item.url }}
-                onClick={() => setOpen(false)}
-                className="block border-b border-line py-4 font-serif text-2xl"
-              />
-            ) : (
-              <details key={item.label} className="group border-b border-line" open={isActive(item, path)}>
-                <summary className="flex cursor-pointer list-none items-center justify-between py-4 font-serif text-2xl [&::-webkit-details-marker]:hidden">
-                  {item.label}
-                  <ChevronDown aria-hidden className="transition-transform group-open:rotate-180" />
-                </summary>
-                <ul className="pb-4">
-                  {item.children?.map((child) => (
-                    <li key={child.url}>
-                      <CMSLink
-                        link={child}
-                        onClick={() => setOpen(false)}
-                        className={cn('block py-2.5 text-lg', child.url === path && 'font-semibold text-green')}
-                      />
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            ),
-          )}
-          </div>
-          <div className="menu-foot">
-            <div className="buttons">
-              <CMSLink link={cta} variant="primary" onClick={() => setOpen(false)} />
-              <LoginButton login={login} className="rounded-md border border-line px-6 py-3 text-green hover:bg-tint" />
+      <nav id={id} aria-label="Menu utama" inert={!open} data-open={open || undefined} className="menu-panel">
+        <div ref={panel} className="menu-scroll">
+          <ul className="menu-list" data-focus={section ? '' : undefined}>
+            {items.map((item, i) => {
+              const expanded = open && section === item.label
+              const row = 'menu-row flex w-full items-center justify-between gap-5 text-left font-serif'
+              return (
+                <li key={item.label} className="menu-item" style={{ '--i': i } as CSSProperties} data-current={expanded || undefined}>
+                  {item.url ? (
+                    <CMSLink
+                      link={{ label: item.label, url: item.url }}
+                      className={cn(row, isActive(item, path) && 'text-gold-soft')}
+                    />
+                  ) : (
+                    <>
+                      <button
+                        type="button"
+                        className={cn(row, 'cursor-pointer')}
+                        aria-expanded={expanded}
+                        aria-controls={`${id}-${i}`}
+                        onClick={(event) => {
+                          const li = event.currentTarget.parentElement
+                          setSection(expanded ? null : item.label)
+                          // Sesudah terbuka, pastikan isinya tidak tertutup tombol di bawah.
+                          if (!expanded) setTimeout(() => li?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 320)
+                        }}
+                      >
+                        {item.label}
+                        <ChevronDown aria-hidden className="menu-caret shrink-0" />
+                      </button>
+                      <div id={`${id}-${i}`} className="menu-sub" inert={!expanded}>
+                        <ul>
+                          {item.children?.map((child) => (
+                            <li key={child.url} className="last:pb-4">
+                              <CMSLink
+                                link={child}
+                               
+                                className={cn('menu-link flex min-h-12 items-center text-[1.0625rem]', child.url === path && 'font-semibold text-gold-soft')}
+                              />
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+          <div className="menu-foot menu-item" style={{ '--i': items.length } as CSSProperties}>
+            <CMSLink link={cta} variant="gold" className="mb-2 min-h-[3.25rem] w-full text-[1.0625rem] md:mb-0 md:w-auto" />
+            <div className="menu-pair grid grid-cols-2 md:flex">
+              <LoginButton login={login} className="menu-link md:px-6" />
+              <CMSLink link={whatsapp} className="menu-link inline-flex min-h-12 items-center justify-center gap-2 font-semibold whitespace-nowrap md:px-6">
+                <SocialIcon url={whatsapp.url} size={20} />
+                Hubungi kami
+              </CMSLink>
             </div>
-            <CMSLink link={whatsapp} className="mx-auto mt-3 flex min-h-12 w-fit items-center gap-3 px-3 font-semibold">
-              <SocialIcon url={whatsapp.url} size={24} />
-              Hubungi kami
-            </CMSLink>
           </div>
-        </nav>
-      )}
+        </div>
+      </nav>
     </div>
   )
 }
