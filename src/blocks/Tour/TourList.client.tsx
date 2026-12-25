@@ -2,6 +2,7 @@
 
 import { PhotoStage } from '@/components/PhotoStage'
 import { useActiveItem } from '@/lib/useActiveItem'
+import { Title } from '@/components/Title'
 import type { Media as MediaType, TourBlock } from '@/types/content'
 
 /** Foto menempel (di kiri, atau di atas pada ponsel) dan berganti mengikuti teks. Butir tanpa foto memakai foto sebelumnya. */
@@ -18,7 +19,7 @@ export function TourList({ items }: { items: TourBlock['items'] }) {
       <ul ref={list}>
         {items.map((item) => (
           <li key={item.title} className="tour-item">
-            <h3 className="font-serif text-[clamp(1.8rem,2.4vw,2.5rem)] leading-[1.1] tracking-[-0.018em]">{item.title}</h3>
+            <Title as="h3" max={29} className="font-serif text-[clamp(1.8rem,2.4vw,2.5rem)] leading-[1.1] tracking-[-0.018em]">{item.title}</Title>
             <p className="muted mt-3 max-w-[46ch] text-lg">{item.description}</p>
             {item.list && (
               <ul className="line mt-5 border-t">

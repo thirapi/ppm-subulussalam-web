@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { CMSLink } from '@/components/CMSLink'
 import { Media } from '@/components/Media'
+import { Title } from '@/components/Title'
 import type { CarouselBlock } from '@/types/content'
 
 const button =
@@ -27,7 +28,7 @@ export function Track({ heading, intro, link, items }: Omit<CarouselBlock, 'tone
     <>
       <div className="mb-9 flex flex-wrap items-end justify-between gap-6">
         <div>
-          <h2 className="h2 max-w-[18ch]">{heading}</h2>
+          <Title as="h2" className="h2 max-w-[18ch]">{heading}</Title>
           {intro && <p className="muted mt-3 max-w-[52ch] text-lg">{intro}</p>}
           {link && <CMSLink link={link} variant="text" className="mt-2" />}
         </div>
@@ -50,7 +51,7 @@ export function Track({ heading, intro, link, items }: Omit<CarouselBlock, 'tone
         {items.map((item) => (
           <li key={item.title} className="group w-[78vw] max-w-[440px] shrink-0 snap-start">
             <Media media={item.media} sizes="(min-width: 640px) 440px, 78vw" className="aspect-[4/5] rounded-2xl" imgClassName="zoom" />
-            <h3 className="h3 mt-5">{item.title}</h3>
+            <Title as="h3" max={25} min={20} inset={79} className="h3 mt-5">{item.title}</Title>
             <p className="muted mt-2 max-w-[42ch]">{item.description}</p>
           </li>
         ))}

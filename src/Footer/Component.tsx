@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { CMSLink } from '@/components/CMSLink'
 import { Fold } from '@/components/Fold'
+import { SocialLinks } from '@/components/SocialLinks'
 import { getSite } from '@/lib/content'
 import type { NavItem } from '@/types/content'
 
@@ -24,17 +25,15 @@ export async function Footer() {
       <div className="wrap grid gap-9 py-12 lg:py-16 lg:grid-cols-[1.3fr_2fr] lg:gap-20">
         <div>
           <Image src={site.logoLight.url} alt={site.name} width={site.logoLight.width} height={site.logoLight.height} sizes="280px" className="h-14 w-auto" />
-          <address className="muted mt-7 not-italic">
+          <address className="muted mt-7 not-italic max-sm:text-[15.5px]">
             {site.address.map((line) => (
               <span key={line} className="block">
                 {line}
               </span>
             ))}
           </address>
-          <div className="mt-5 flex flex-wrap gap-x-6">
-            <CMSLink link={site.whatsapp} variant="text" />
-            <CMSLink link={site.instagram} variant="text" />
-          </div>
+          <SocialLinks links={[site.whatsapp, site.instagram]} className="mt-6" />
+          <CMSLink link={site.login} variant="text" className="mt-4" />
         </div>
         <nav aria-label="Menu bawah" >
           <div className="line border-t md:hidden">
@@ -55,8 +54,8 @@ export async function Footer() {
         </nav>
       </div>
       <div className="line border-t">
-        <p className="wrap muted py-6 text-sm">
-          © {new Date().getFullYear()} {site.name}, Padang Pariaman
+        <p className="wrap muted py-6 text-sm max-sm:text-[13px]">
+          © {new Date().getFullYear()} {site.name}, <span className="max-sm:block">Padang Pariaman</span>
         </p>
       </div>
     </footer>

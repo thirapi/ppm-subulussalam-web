@@ -2,7 +2,7 @@ import { ar, doc, h, p, quote, ul } from '@/lib/lexical'
 import type { CtaBlock, LexicalNode, Page, RelatedBlock } from '@/types/content'
 import { media } from './media'
 import proseData from './prose.json'
-import { site, waUrl } from './site'
+import { site, waUrl, waWaliUrl } from './site'
 
 /** Teks asli dari website lama, per halaman: [jenis, isi]. */
 const prose = proseData as unknown as Record<string, [string, string][]>
@@ -26,7 +26,7 @@ const program = (i: number) => pairs('program-unggulan', 1, 12)[i]
 
 const cta: CtaBlock = {
   blockType: 'cta',
-  heading: 'Pendaftaran santri baru 2027/2028',
+  heading: 'Pendaftaran santri baru\n2027/2028',
   text: 'Gelombang 2 dibuka Januari sampai Juni untuk jenjang MTs dan MA. Panitia siap menjawab pertanyaan Bapak dan Ibu lewat WhatsApp.',
   links: [
     { label: 'Lihat syarat dan alur', url: '/penerimaan-santri-baru' },
@@ -62,7 +62,7 @@ export const pages: Page[] = [
     title: 'Beranda',
     hero: {
       type: 'home',
-      heading: 'Tumbuh rabbani, mandiri, dan berprestasi',
+      heading: 'Tumbuh rabbani,\nmandiri, dan\nberprestasi',
       lead: 'Pondok pesantren berasrama untuk jenjang MTs dan MA di Lubuk Pandan, Padang Pariaman, Sumatera Barat.',
       media: media.halaqah,
       links: [
@@ -111,8 +111,8 @@ export const pages: Page[] = [
             media: media.mikroskop,
             facts: [
               { label: 'Hafalan', value: 'Minimal 3 juz' },
-              { label: 'Bahasa', value: 'Arab dan Inggris dalam percakapan harian' },
-              { label: 'Bimbingan', value: 'Persiapan masuk MA atau SMA favorit' },
+              { label: 'Bahasa', value: 'Arab dan Inggris setiap hari' },
+              { label: 'Bimbingan', value: 'Masuk MA atau SMA favorit' },
             ],
             link: { label: 'Tentang MTs', url: '/madrasah-tsanawiyah' },
           },
@@ -122,8 +122,8 @@ export const pages: Page[] = [
             media: media.labKomputer,
             facts: [
               { label: 'Hafalan', value: 'Minimal 4 juz' },
-              { label: 'Bahasa', value: 'Arab dan Inggris dalam percakapan harian' },
-              { label: 'Bimbingan', value: 'Persiapan masuk perguruan tinggi' },
+              { label: 'Bahasa', value: 'Arab dan Inggris setiap hari' },
+              { label: 'Bimbingan', value: 'Masuk perguruan tinggi' },
             ],
             link: { label: 'Tentang MA', url: '/madrasah-aliyah' },
           },
@@ -147,7 +147,7 @@ export const pages: Page[] = [
         heading: 'Prestasi santri',
         link: { label: 'Semua prestasi', url: '/prestasi' },
         story: {
-          title: 'Juara 1 lomba cerdas cermat di Milad MTI Canduang ke-98',
+          title: 'Juara 1 lomba cerdas cermat\ndi Milad MTI Canduang ke-98',
           text: 'Tim santri PPM Subulussalam membawa pulang gelar juara dari Kabupaten Agam.',
           media: media.canduang,
           link: { label: 'Baca beritanya', url: '/berita/sabet-juara-1-lcc-di-milad-mti-canduang-ke-98-santri-ppm-subulussalam-ukir-prest' },
@@ -176,7 +176,7 @@ export const pages: Page[] = [
     title: 'Penerimaan santri baru',
     hero: {
       type: 'page',
-      heading: 'Penerimaan santri baru 2027/2028',
+      heading: 'Penerimaan santri baru\n2027/2028',
       lead: 'Untuk jenjang MTs dan MA. Gelombang 1 sudah ditutup, gelombang 2 dibuka Januari sampai Juni.',
       media: media.belajarPutri,
       links: [
@@ -232,8 +232,8 @@ export const pages: Page[] = [
           { label: 'KTP orang tua', value: 'Fotokopi 1 lembar' },
           { label: 'Akta kelahiran', value: 'Fotokopi 1 lembar' },
           { label: 'Kartu keluarga', value: 'Fotokopi 1 lembar' },
-          { label: 'Rapor', value: 'Fotokopi halaman identitas diri, 1 lembar' },
-          { label: 'Pas foto', value: 'Foto formal 3×4, 2 lembar' },
+          { label: 'Rapor', value: 'Fotokopi halaman identitas diri, 1\u00a0lembar' },
+          { label: 'Pas foto', value: 'Formal 3×4, 2 lembar' },
           { label: 'Piagam prestasi', value: 'Jika ada' },
           { label: 'Kartu KIP', value: 'Jika ada' },
         ],
@@ -297,7 +297,7 @@ export const pages: Page[] = [
       {
         blockType: 'milestone',
         value: '3 juz',
-        label: 'hafalan minimal selama belajar di MTs',
+        label: 'hafalan minimal selama belajar di\u00a0MTs',
         text: 'Santri yang lebih cepat bisa mengikuti program Takhasus, dengan target 10 sampai 30 juz.',
         items: [
           { title: 'Santri baru', description: at('program-unggulan', 15) },
@@ -320,7 +320,7 @@ export const pages: Page[] = [
       {
         blockType: 'milestone',
         value: '4 juz',
-        label: 'hafalan minimal selama belajar di MA',
+        label: 'hafalan minimal selama belajar di\u00a0MA',
         text: 'Santri yang lebih cepat bisa mengikuti program Takhasus, dengan target 10 sampai 30 juz.',
         items: [
           { title: 'Persiapan kuliah', description: at('program-unggulan', 21) },
@@ -338,7 +338,7 @@ export const pages: Page[] = [
   {
     slug: 'akademik',
     title: 'Kurikulum',
-    hero: { type: 'page', variant: 'wide', heading: 'Kurikulum Kader Islam Berakhlak Karimah', lead: 'Pelajaran madrasah, pembinaan pesantren, dan latihan kemandirian disusun sebagai satu kurikulum.', media: media.halaqah },
+    hero: { type: 'page', variant: 'wide', heading: 'Kurikulum Kader Islam\nBerakhlak Karimah', lead: 'Pelajaran madrasah, pembinaan pesantren, dan latihan kemandirian disusun sebagai satu kurikulum.', media: media.halaqah },
     layout: [
       { blockType: 'split', heading: 'Definisi dan makna', content: doc(p(at('akademik', 1)), p(at('akademik', 3)), ul([at('akademik', 4), at('akademik', 6), at('akademik', 7)])), link: { label: 'Tentang makna santri', url: '/makna-santri' } },
       {
@@ -349,7 +349,7 @@ export const pages: Page[] = [
           { title: 'Akhlak dan adab', points: points('akademik', 17, 19), media: media.makanBersama },
           { title: 'Ilmu pengetahuan', points: points('akademik', 21, 23), media: media.labIpa },
           { title: 'Kemandirian dan life skill', points: points('akademik', 25, 27), media: media.marketDay },
-          { title: 'Kewirausahaan dan kepemimpinan umat', points: points('akademik', 29, 31), media: media.berbicara },
+          { title: 'Kewirausahaan dan\nkepemimpinan umat', points: points('akademik', 29, 31), media: media.berbicara },
         ],
       },
       {
@@ -439,14 +439,14 @@ export const pages: Page[] = [
           { title: 'Diterima di perguruan tinggi', description: 'Masuk dan diterima di perguruan tinggi negeri terbaik.' },
         ],
       },
-      { blockType: 'split', tone: 'tint', heading: 'Ke mana alumni melanjutkan', list: alumni, media: media.kelas12, link: { label: 'Pendampingan masuk PTN untuk kelas 12', url: '/berita/santri-kelas-12-subulussalam-dapat-pendampingan-ptn-dari-m-foundation' } },
+      { blockType: 'split', tone: 'tint', heading: 'Ke mana alumni melanjutkan', list: alumni, media: media.kelas12, link: { label: 'Pendampingan masuk PTN kelas 12', url: '/berita/santri-kelas-12-subulussalam-dapat-pendampingan-ptn-dari-m-foundation' } },
       cta,
     ],
   },
   {
     slug: 'sejarah',
     title: 'Sejarah pondok',
-    hero: { type: 'page', variant: 'wide', heading: 'Berawal dari wakaf empat pendiri', lead: 'Sejarah Pondok Pesantren Modern Subulussalam.', media: media.udara },
+    hero: { type: 'page', variant: 'wide', heading: 'Berawal dari wakaf\nempat pendiri', lead: 'Sejarah Pondok Pesantren Modern Subulussalam.', media: media.udara },
     layout: [
       { blockType: 'letter', content: doc(...paras('sejarah', 1, 3)), pull: 'Mereka mewakafkan aset pribadi untuk kemaslahatan generasi mendatang' },
       { blockType: 'quote', tone: 'tint', text: 'Subulussalam berarti jalan-jalan keselamatan', note: at('sejarah', 4), media: media.gerbang },
@@ -479,9 +479,22 @@ export const pages: Page[] = [
     ],
   },
   {
+    // Portal wali santri belum ada. Bila sudah, arahkan `login.url` di site.ts ke alamat portalnya.
+    slug: 'wali-santri',
+    title: 'Login wali santri',
+    hero: {
+      type: 'page',
+      heading: 'Login wali santri',
+      lead: 'Portal wali santri belum dibuka. Untuk kabar dan perkembangan santri, hubungi pondok lewat WhatsApp.',
+      media: media.makan,
+      links: [{ label: 'Tanya lewat WhatsApp', url: waWaliUrl, newTab: true }],
+    },
+    layout: [{ blockType: 'related', heading: 'Kabar dari pondok', items: [cards.keseharian, cards.fasilitas, cards.program] }],
+  },
+  {
     slug: 'sambutan-ketua-yayasan',
     title: 'Sambutan ketua yayasan',
-    hero: { type: 'page', heading: 'Menjaga api perjuangan', lead: 'Sambutan Ketua Yayasan, Elidawati Ali Oemar.' },
+    hero: { type: 'page', heading: 'Menjaga api perjuangan', person: { name: 'Elidawati Ali Oemar', role: 'Ketua Yayasan' }, media: media.gedung },
     layout: [
       { blockType: 'letter', content: doc(...paras('sambutan-ketua-yayasan', 3, 11)), pull: 'Bukan sekadar menjaga bangunan fisik, tetapi menjaga api perjuangan', name: 'Elidawati Ali Oemar', role: 'Ketua Yayasan Pondok Pesantren Modern Subulussalam' },
       { blockType: 'related', tone: 'tint', heading: 'Baca juga', items: [cards.direktur, cards.sejarah, cards.visi] },
@@ -490,7 +503,7 @@ export const pages: Page[] = [
   {
     slug: 'sambutan-direktur-pondok',
     title: 'Sambutan direktur',
-    hero: { type: 'page', heading: 'Pesantren, keluarga, dan masyarakat', lead: 'Sambutan Direktur Perguruan, Ifan Mulfiana.' },
+    hero: { type: 'page', heading: 'Pesantren, keluarga,\ndan masyarakat', person: { name: 'Ifan Mulfiana', role: 'Direktur Perguruan' }, media: media.gerbang },
     layout: [
       { blockType: 'letter', content: doc(...paras('sambutan-direktur-pondok', 1, 7)), pull: 'Membentuk generasi unggul membutuhkan sinergi antara pesantren, keluarga, dan masyarakat', name: 'Ifan Mulfiana', role: 'Direktur Perguruan, Pondok Pesantren Modern Subulussalam' },
       { blockType: 'related', tone: 'tint', heading: 'Baca juga', items: [cards.ketua, cards.makna, cards.kurikulum] },
@@ -522,7 +535,7 @@ export const pages: Page[] = [
   {
     slug: 'kegiatan-harian',
     title: 'Kegiatan harian',
-    hero: { type: 'page', variant: 'night', heading: 'Dari 03.50 sampai 22.00', lead: 'Jadwal kegiatan harian santri, dari bangun tidur sampai istirahat malam.' },
+    hero: { type: 'page', variant: 'night', heading: 'Dari 03.50\nsampai 22.00', lead: 'Jadwal kegiatan harian santri, dari bangun tidur sampai istirahat malam.' },
     layout: [
       {
         blockType: 'scheduleTable',
@@ -703,7 +716,7 @@ export const pages: Page[] = [
   {
     slug: 'kontak',
     title: 'Kontak',
-    hero: { type: 'page', heading: 'Hubungi atau kunjungi kami', lead: 'Untuk pendaftaran, kerja sama, dan kunjungan.', media: media.gerbang },
+    hero: { type: 'page', heading: 'Hubungi atau\nkunjungi kami', lead: 'Untuk pendaftaran, kerja sama, dan kunjungan.', media: media.gerbang },
     layout: [
       {
         blockType: 'contact',
@@ -712,7 +725,7 @@ export const pages: Page[] = [
           { label: 'WhatsApp penerimaan santri baru', link: { label: 'Kirim pesan', url: waUrl, newTab: true } },
           ...site.phones.map((phone, i) => ({ label: i ? 'Telepon kedua' : 'Telepon', link: { label: phone, url: `tel:+62${phone.slice(1).replaceAll('-', '')}` } })),
           { label: 'Instagram', link: { label: '@ppm_subulussalam', url: site.instagram.url, newTab: true } },
-          { label: 'Alamat, buka di Google Maps', link: { label: site.address.join(', '), url: site.mapUrl, newTab: true } },
+          { label: 'Alamat, buka di Google Maps', link: { label: 'Kp. Panyalai, Nagari Lubuk Pandan,\nKec. 2x11 Enam Lingkung,\nPadang Pariaman, Sumatera Barat 25584', url: site.mapUrl, newTab: true } },
         ],
         mapUrl: 'https://www.google.com/maps?q=Pondok+Pesantren+Modern+Subulussalam+Lubuk+Pandan+Padang+Pariaman&output=embed',
         mapTitle: 'Peta lokasi pondok',

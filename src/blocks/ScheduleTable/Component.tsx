@@ -1,5 +1,7 @@
+import { Fragment } from 'react'
 import { Media } from '@/components/Media'
 import { cn } from '@/lib/cn'
+import { Title } from '@/components/Title'
 import type { ScheduleTableBlock } from '@/types/content'
 
 type Sky = ScheduleTableBlock['groups'][number]['sky']
@@ -27,7 +29,7 @@ export function ScheduleTable({ groups, note, anchor }: ScheduleTableBlock) {
           <div className={cn('py-14 md:py-20', sky[group.sky])}>
             <div className="wrap grid items-start gap-x-16 gap-y-7 lg:grid-cols-[5fr_7fr]">
               <div className="lg:sticky lg:top-28">
-                <h2 className="h2">{group.title}</h2>
+                <Title as="h2" className="h2">{group.title}</Title>
                 {group.media && <Media media={group.media} sizes="(min-width: 1024px) 480px, 100vw" className="mt-6 aspect-[4/3] rounded-2xl" />}
               </div>
               <table className="w-full">
@@ -41,10 +43,16 @@ export function ScheduleTable({ groups, note, anchor }: ScheduleTableBlock) {
                 <tbody>
                   {group.items.map((item) => (
                     <tr key={item.time} data-reveal="" className="border-b border-current/20">
-                      <th scope="row" className="time w-28 py-5 pr-4 text-left align-baseline font-serif text-[1.9rem] leading-none font-normal tracking-[-0.02em] tabular-nums md:w-52 md:text-[3.2rem]">
+                      <th scope="row" className="time w-[5.25rem] py-5 pr-3 text-left align-baseline font-serif text-[1.9rem] leading-none font-normal tracking-[-0.02em] tabular-nums md:w-52 md:text-[3.2rem]">
                         {item.time}
                       </th>
-                      <td className="py-5 align-baseline text-lg md:text-xl">{item.activity}</td>
+                      <td className="py-5 align-baseline text-balance max-sm:tracking-[-0.01em] md:text-xl">
+                        {item.activity.split(', ').map((part, i, all) => (
+                          <Fragment key={part}>
+                            <span className="inline-block">{part + (i < all.length - 1 ? ',' : '')}</span>{' '}
+                          </Fragment>
+                        ))}
+                      </td>
                     </tr>
                   ))}
                 </tbody>

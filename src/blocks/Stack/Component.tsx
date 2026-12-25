@@ -1,3 +1,4 @@
+import { Title } from '@/components/Title'
 import type { CSSProperties } from 'react'
 import { Media } from '@/components/Media'
 import { Section, SectionHead } from '@/components/Section'
@@ -20,7 +21,7 @@ export function Stack({ heading, intro, items, tone, anchor }: StackBlock) {
             className={cn('stack-card flex w-[84%] max-w-[420px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl lg:grid lg:w-auto lg:max-w-none lg:grid-cols-2', shades[i % shades.length])}
           >
             <div className="flex flex-col p-6 lg:justify-end lg:p-12">
-              <h3 className="font-serif text-[clamp(2rem,3.4vw,3.3rem)] leading-[1.04] tracking-[-0.02em]">{item.title}</h3>
+              <Title as="h3" max={32} min={18} inset={140} className="font-serif text-[clamp(2rem,3.4vw,3.3rem)] leading-[1.04] tracking-[-0.02em]">{item.title}</Title>
               <ul className="mt-5 border-t lg:mt-6 border-current/25">
                 {item.points.map((point) => (
                   <li key={point} className="border-b border-current/25 py-3">

@@ -2,6 +2,7 @@ import { CMSLink } from '@/components/CMSLink'
 import { Media } from '@/components/Media'
 import { Section } from '@/components/Section'
 import { cn } from '@/lib/cn'
+import { Title } from '@/components/Title'
 import type { FeatureBlock } from '@/types/content'
 
 /** Satu foto besar dan cerita singkat; foto kedua menindih sudutnya. */
@@ -21,7 +22,7 @@ export function Feature({ heading, text, media, inset, mediaSide = 'left', link,
           )}
         </div>
         <div data-reveal="">
-          <h2 className="h2">{heading}</h2>
+          <Title as="h2" className="h2">{heading}</Title>
           <p className="muted mt-4 max-w-[48ch] text-lg">{text}</p>
           {link && <CMSLink link={link} variant="text" className="mt-5" />}
         </div>

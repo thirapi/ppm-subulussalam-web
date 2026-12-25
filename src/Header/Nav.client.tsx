@@ -1,10 +1,11 @@
 'use client'
 
-import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react'
+import { ArrowRight, ChevronDown, Menu, UserRound, X } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { CMSLink } from '@/components/CMSLink'
 import { Media } from '@/components/Media'
+import { SocialIcon } from '@/components/SocialLinks'
 import { cn } from '@/lib/cn'
 import type { LinkField, NavItem } from '@/types/content'
 
@@ -72,7 +73,7 @@ export function DesktopNav({ items }: { items: NavItem[] }) {
       {items.map((item) => {
         const expanded = open === item.label
         const base = cn(
-          'flex h-full items-center gap-1 border-b-[3px] border-transparent px-3 pt-[3px] font-medium transition-colors hover:text-(--accent) xl:px-4',
+          'flex h-full items-center gap-1 border-b-[3px] border-transparent px-2.5 pt-[3px] font-medium whitespace-nowrap lg:max-xl:text-[15px] transition-colors hover:text-(--accent) xl:px-4',
           (expanded || (!open && isActive(item, path))) && 'border-(--accent) text-(--accent)',
         )
         if (item.url)
@@ -135,9 +136,9 @@ function NavPanel({ item, path, animate, onNavigate }: { item: NavItem; path: st
   )
 }
 
-type MobileProps = { items: NavItem[]; cta: LinkField; whatsapp: LinkField; phones: string[] }
+type MobileProps = { items: NavItem[]; cta: LinkField; login: LinkField; whatsapp: LinkField; instagram: LinkField }
 
-export function MobileNav({ items, cta, whatsapp, phones }: MobileProps) {
+export function MobileNav({ items, cta, login, whatsapp, instagram }: MobileProps) {
   const path = useCurrentPath()
   const [open, setOpen] = useState(false)
 
@@ -164,7 +165,8 @@ export function MobileNav({ items, cta, whatsapp, phones }: MobileProps) {
         {open ? <X aria-hidden /> : <Menu aria-hidden />}
       </button>
       {open && (
-        <nav aria-label="Menu utama" className="fixed inset-x-0 top-(--header) bottom-0 overflow-y-auto border-t border-line bg-paper px-5 pb-16 text-ink md:px-8">
+        <nav aria-label="Menu utama" className="menu-panel fixed inset-x-0 top-(--header) bottom-0 flex flex-col overflow-y-auto border-t border-line bg-paper px-5 text-ink md:px-8">
+          <div className="pb-6">
           {items.map((item) =>
             item.url ? (
               <CMSLink
@@ -193,15 +195,25 @@ export function MobileNav({ items, cta, whatsapp, phones }: MobileProps) {
               </details>
             ),
           )}
-          <div className="buttons mt-8">
-            <CMSLink link={cta} variant="primary" onClick={() => setOpen(false)} />
-            <CMSLink link={whatsapp} variant="outline" />
           </div>
-          <p className="muted mt-6">Telepon</p>
-          <div className="flex flex-wrap gap-x-6">
-            {phones.map((phone) => (
-              <CMSLink key={phone} link={{ label: phone, url: `tel:+62${phone.slice(1).replaceAll('-', '')}` }} variant="text" />
-            ))}
+          <div className="menu-foot">
+            <div className="buttons">
+              <CMSLink link={cta} variant="primary" onClick={() => setOpen(false)} />
+              <CMSLink link={login} variant="outline" onClick={() => setOpen(false)} className="gap-2.5 border-line text-green hover:bg-tint">
+                <UserRound size={19} aria-hidden />
+                {login.label}
+              </CMSLink>
+            </div>
+            <div className="mt-3 flex items-center justify-between">
+              <CMSLink link={whatsapp} className="inline-flex min-h-12 items-center gap-3 font-semibold">
+                <SocialIcon url={whatsapp.url} size={24} />
+                Tanya panitia
+              </CMSLink>
+              <CMSLink link={instagram} className="-mr-3 grid size-12 place-items-center">
+                <SocialIcon url={instagram.url} size={24} />
+                <span className="sr-only">{instagram.label}</span>
+              </CMSLink>
+            </div>
           </div>
         </nav>
       )}

@@ -1,6 +1,7 @@
 import { CMSLink } from '@/components/CMSLink'
 import { Media } from '@/components/Media'
 import { WidePhoto } from '@/components/WidePhoto'
+import { Title } from '@/components/Title'
 import type { Hero } from '@/types/content'
 
 export function RenderHero({ hero }: { hero: Hero }) {
@@ -15,7 +16,7 @@ function HomeHero({ hero }: { hero: Extract<Hero, { type: 'home' }> }) {
         <div className="top-shade" />
         <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(6,30,21,.93)_0%,rgba(6,30,21,.7)_38%,rgba(6,30,21,.08)_75%)]" />
         <div className="wrap relative pt-40 pb-10 md:pb-14">
-          <h1 className="h1 rise max-w-[17ch]">{hero.heading}</h1>
+          <Title as="h1" max={41} min={24} className="h1 rise max-w-[17ch]">{hero.heading}</Title>
           <div className="rise rise-2 mt-6 flex flex-col gap-7 md:flex-row md:items-end md:justify-between md:gap-12">
             <p className="max-w-[46ch] text-lg md:text-xl">{hero.lead}</p>
             <div className="buttons shrink-0">
@@ -29,11 +30,11 @@ function HomeHero({ hero }: { hero: Extract<Hero, { type: 'home' }> }) {
       {hero.notice && (
         <div className="bg-tint">
           <div className="wrap flex flex-col gap-x-10 gap-y-3 py-6 lg:flex-row lg:items-center lg:justify-between">
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3 lg:gap-x-10">
+            <dl className="grid grid-cols-[auto_auto] justify-between gap-x-6 gap-y-4 sm:grid-cols-3 lg:gap-x-10">
               {hero.notice.items.map((item) => (
                 <div key={item.label} className="max-sm:first:col-span-2">
                   <dt className="muted text-[15px]">{item.label}</dt>
-                  <dd className="font-semibold">{item.value}</dd>
+                  <dd className="font-semibold whitespace-nowrap">{item.value}</dd>
                 </div>
               ))}
             </dl>
@@ -46,7 +47,7 @@ function HomeHero({ hero }: { hero: Extract<Hero, { type: 'home' }> }) {
 }
 
 function PageHero({ hero }: { hero: Extract<Hero, { type: 'page' }> }) {
-  const { heading, lead, links, media, variant = media ? 'split' : 'text' } = hero
+  const { heading, lead, person, links, media, variant = media ? 'split' : 'text' } = hero
   const light = variant === 'wide' || variant === 'text'
   const buttons = links && (
     <div className="buttons rise rise-3 mt-8">
@@ -57,8 +58,14 @@ function PageHero({ hero }: { hero: Extract<Hero, { type: 'page' }> }) {
   )
   const text = (
     <>
-      <h1 className="h1 rise max-w-[14ch]">{heading}</h1>
+      <Title as="h1" max={41} min={24} className="h1 rise max-w-[14ch]">{heading}</Title>
       {lead && <p className="muted rise rise-2 mt-6 max-w-[52ch] text-lg md:text-xl">{lead}</p>}
+      {person && (
+        <p className="rise rise-2 mt-7">
+          <span className="block font-serif text-[1.65rem] leading-tight tracking-[-0.012em] md:text-[2rem]">{person.name}</span>
+          <span className="muted mt-1 block text-lg">{person.role}</span>
+        </p>
+      )}
       {buttons}
     </>
   )
@@ -74,7 +81,7 @@ function PageHero({ hero }: { hero: Extract<Hero, { type: 'page' }> }) {
     return (
       <div className={media ? 'bg-paper' : 'bg-tint'}>
         <div className="wrap grid items-end gap-x-14 gap-y-6 pt-10 pb-9 md:pt-24 md:pb-16 lg:grid-cols-[7fr_5fr]">
-          <h1 className="h1 rise max-w-[15ch]">{heading}</h1>
+          <Title as="h1" max={41} min={24} className="h1 rise max-w-[15ch]">{heading}</Title>
           <div className="lg:pb-2">
             {lead && <p className="muted rise rise-2 max-w-[46ch] text-lg md:text-xl">{lead}</p>}
             {buttons}

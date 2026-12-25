@@ -214,7 +214,7 @@ export type Hero =
       links: LinkField[]
       notice?: { items: { label: string; value: string }[]; link: LinkField }
     }
-  | { type: 'page'; variant?: 'split' | 'wide' | 'full' | 'text' | 'night'; heading: string; lead?: string; media?: Media; links?: LinkField[] }
+  | { type: 'page'; variant?: 'split' | 'wide' | 'full' | 'text' | 'night'; heading: string; lead?: string; person?: { name: string; role: string }; media?: Media; links?: LinkField[] }
 
 export type Page = {
   slug: string
@@ -250,4 +250,5 @@ export type Site = {
   address: string[]
   mapUrl: string
   instagram: LinkField
+  login: LinkField
 }

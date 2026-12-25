@@ -1,6 +1,7 @@
 import { Fold } from '@/components/Fold'
 import { Section, SectionHead } from '@/components/Section'
 import { cn } from '@/lib/cn'
+import { Title } from '@/components/Title'
 import type { RowListBlock } from '@/types/content'
 
 /**
@@ -20,7 +21,7 @@ export function RowList({ variant = 'grid', heading, intro, link, rows, tone, an
           <ul className="border-t-2 border-current">
             {rows.map((row) => (
               <li key={row.title} data-reveal="" className="line border-b py-6 md:py-8">
-                <h3 className="font-serif text-[clamp(1.6rem,2.3vw,2.2rem)] leading-tight tracking-[-0.015em]">{row.title}</h3>
+                <Title as="h3" max={26} min={20} className="font-serif text-[clamp(1.6rem,2.3vw,2.2rem)] leading-tight tracking-[-0.015em]">{row.title}</Title>
                 <p className="muted mt-2 max-w-[62ch] text-lg">{row.description}</p>
               </li>
             ))}
@@ -35,7 +36,7 @@ export function RowList({ variant = 'grid', heading, intro, link, rows, tone, an
         <ul className="-mt-7 md:-mt-10">
           {rows.map((row) => (
             <li key={row.title} data-reveal="" className="line grid items-baseline gap-x-14 gap-y-3 border-b py-6 last:border-b-0 md:py-10 lg:grid-cols-[7fr_5fr]">
-              <h3 className="max-w-[20ch] font-serif text-[clamp(1.9rem,3.6vw,3.4rem)] leading-[1.06] tracking-[-0.022em]">{row.title}</h3>
+              <Title as="h3" max={30} className="max-w-[20ch] font-serif text-[clamp(1.9rem,3.6vw,3.4rem)] leading-[1.06] tracking-[-0.022em]">{row.title}</Title>
               <p className="muted max-w-[48ch] text-lg">{row.description}</p>
             </li>
           ))}

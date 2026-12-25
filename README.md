@@ -49,6 +49,9 @@ Hero gelap diberi `data-overlay`; header lalu tembus pandang di atasnya dan memu
 Blok disusun ulang di layar sempit, tidak sekadar ditumpuk: `tour` menempelkan foto di bawah header, `stack` digeser ke samping,
 `rowList` grid dengan lebih dari tiga butir dan footer memakai `Fold`, berita dan `related` menjadi baris bergambar kecil, galeri dua kolom.
 
+Judul memakai `components/Title.tsx`: di ponsel mengecil seperlunya supaya tidak pecah baris sampai 360px; `\n` di isi menentukan
+tempat memotong. Halaman `wali-santri` masih penanda; ganti `login.url` di `content/site.ts` bila portalnya sudah ada.
+
 ## Susunan halaman
 
 Tiap halaman punya satu blok khas, supaya tidak seragam: jadwal harian (langit subuh sampai malam), kurikulum

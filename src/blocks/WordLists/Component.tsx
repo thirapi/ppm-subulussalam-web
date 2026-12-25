@@ -1,11 +1,12 @@
 import { Section } from '@/components/Section'
+import { Title } from '@/components/Title'
 import type { WordListsBlock } from '@/types/content'
 
 /** Daftar pendek yang dibaca seperti kalimat besar. */
 export function WordLists({ heading, groups, tone, anchor }: WordListsBlock) {
   return (
     <Section tone={tone} anchor={anchor}>
-      <h2 data-reveal="" className="h2">{heading}</h2>
+      <Title as="h2" reveal className="h2">{heading}</Title>
       <div className="mt-10 grid gap-x-16 gap-y-12 lg:grid-cols-2">
         {groups.map((group) => (
           <div key={group.title} data-reveal="" className="border-t-2 border-current pt-5">

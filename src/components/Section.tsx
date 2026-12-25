@@ -1,3 +1,4 @@
+import { Title } from './Title'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 import type { LinkField, Tone } from '@/types/content'
@@ -22,7 +23,7 @@ export function SectionHead({ heading, intro, link }: { heading: string; intro?:
   return (
     <div data-reveal="" className="mb-7 flex flex-wrap items-end justify-between gap-x-6 gap-y-1 border-b-2 border-current pb-4 md:mb-10 md:flex-nowrap md:gap-x-12 md:pb-5">
       <div>
-        <h2 className="h2 max-w-[20ch]">{heading}</h2>
+        <Title as="h2" className="h2 max-w-[20ch]">{heading}</Title>
         {intro && <p className="muted mt-3 max-w-[56ch] text-lg">{intro}</p>}
       </div>
       {link && <CMSLink link={link} variant="text" className="-mb-2 shrink-0 md:mb-0" />}

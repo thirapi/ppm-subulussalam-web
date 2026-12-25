@@ -77,6 +77,22 @@
   .header-cta {
     @apply bg-green text-white transition-colors hover:bg-green-deep;
   }
+  /* Menu ponsel terbuka: tombol daftar sudah ada di dalam panel. */
+  .site-header:has(.menu-toggle[aria-expanded='true']) .header-cta {
+    display: none !important;
+  }
+  .menu-foot {
+    @apply mt-auto bg-paper pt-4 pb-[max(0.75rem,env(safe-area-inset-bottom))];
+  }
+  /* Tombolnya menempel di bawah, kecuali di layar pendek (ponsel dimiringkan). */
+  @media (height >= 32rem) {
+    .menu-panel {
+      scroll-padding-bottom: 14rem;
+    }
+    .menu-foot {
+      @apply sticky bottom-0 shadow-[0_-1px_0_var(--color-line)] max-md:-mx-5 max-md:px-5;
+    }
+  }
   .logo-dark,
   .logo-light {
     transition: opacity 0.3s;
@@ -100,7 +116,8 @@
         opacity: 1;
       }
       .header-cta {
-        @apply bg-gold text-ink hover:bg-gold-soft;
+        /* Garis saja: tombol emas milik hero, supaya aksi utamanya tetap satu. */
+        @apply bg-transparent inset-ring inset-ring-white hover:bg-white hover:text-ink;
         @media (width < 64rem) {
           display: none !important;
         }
@@ -122,6 +139,14 @@
   }
   .h3 {
     @apply font-serif text-[1.55rem] leading-[1.18] font-medium tracking-[-0.01em];
+  }
+  /* Judul yang muat satu baris di ponsel; lihat components/Title.tsx. */
+  .fit {
+    @media (width < 40rem) {
+      max-width: none !important;
+      font-size: min(var(--fit-max), calc((100vw - var(--fit-inset)) / var(--fit-em))) !important;
+      white-space: pre-line;
+    }
   }
   .muted {
     @apply text-muted;

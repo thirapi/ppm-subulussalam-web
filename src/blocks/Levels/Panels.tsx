@@ -1,5 +1,6 @@
 import { CMSLink } from '@/components/CMSLink'
 import { Media } from '@/components/Media'
+import { Title } from '@/components/Title'
 import type { LevelsBlock } from '@/types/content'
 
 /** Panel foto selebar layar; yang ditunjuk melebar. */
@@ -16,11 +17,11 @@ export function Panels({ heading, items, anchor }: LevelsBlock) {
             <div className="absolute inset-0 bg-[linear-gradient(to_top,#0b3b2a_0%,rgba(11,59,42,.72)_26%,rgba(11,59,42,0)_62%)] lg:hidden" />
           </div>
           <div className="relative w-full max-w-[600px] px-5 pb-9 max-lg:-mt-20 md:px-8 lg:px-12 lg:pt-10 lg:pb-12">
-            <h2 className="h2">{item.title}</h2>
+            <Title as="h2" className="h2">{item.title}</Title>
             <p className="mt-1 text-lg">{item.subtitle}</p>
             <dl className="line mt-5 border-t">
               {item.facts.map((fact) => (
-                <div key={fact.label} className="grid grid-cols-[7rem_1fr] gap-4 line border-b py-2.5">
+                <div key={fact.label} className="grid grid-cols-[5.5rem_1fr] gap-3 lg:grid-cols-[7rem_1fr] lg:gap-4 line border-b py-2.5">
                   <dt className="muted">{fact.label}</dt>
                   <dd>{fact.value}</dd>
                 </div>

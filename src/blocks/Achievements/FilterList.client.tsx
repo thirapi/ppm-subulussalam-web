@@ -36,10 +36,10 @@ export function FilterList({ groups }: Pick<AchievementsBlock, 'groups'>) {
             <h3 className="font-serif text-[clamp(2.4rem,4vw,3.6rem)] leading-none tracking-[-0.025em] tabular-nums max-lg:sticky max-lg:top-(--header) max-lg:z-10 max-lg:border-b-2 max-lg:bg-(--bg) max-lg:pt-4 max-lg:pb-3 lg:sticky lg:top-28">{group.year}</h3>
             <ul key={level} className="fade-in border-ink lg:border-t-2">
               {group.items.map((item) => (
-                <li key={item.result + item.event} className="line grid grid-cols-[6rem_1fr] gap-x-4 border-b py-3.5 md:gap-x-8 md:py-4 md:grid-cols-[11rem_1fr_8rem]">
-                  <span className="font-semibold text-green max-md:row-span-2">{item.result}</span>
-                  <span className="leading-snug md:text-[17px] md:leading-normal">{item.event}</span>
-                  <span className="muted text-[15px] max-md:col-start-2 md:text-right md:text-base">{item.level}</span>
+                <li key={item.result + item.event} className="line grid grid-cols-[1fr_auto] gap-x-4 border-b py-3 md:gap-x-8 md:py-4 md:grid-cols-[11rem_1fr_8rem]">
+                  <span className="font-semibold text-green">{item.result}</span>
+                  <span className="max-md:order-last max-md:col-span-2 leading-snug md:text-[17px] md:leading-normal">{item.event}</span>
+                  <span className="muted text-[15px] md:text-right md:text-base">{item.level}</span>
                 </li>
               ))}
             </ul>

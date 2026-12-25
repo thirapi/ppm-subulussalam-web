@@ -84,8 +84,8 @@ function Mosaic({ posts }: { posts: Post[] }) {
           <Link href={`/berita/${post.slug}`} className="group relative flex h-full items-end overflow-hidden rounded-2xl bg-green-deep text-white">
             {post.cover && <Media media={{ ...post.cover, alt: '' }} sizes={i === 0 ? '(min-width: 1024px) 800px, 100vw' : '(min-width: 1024px) 600px, 50vw'} className="absolute inset-0" imgClassName="zoom" />}
             <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(6,30,21,.92)_0%,rgba(6,30,21,.66)_34%,rgba(6,30,21,0)_72%)]" />
-            <div className="relative p-4 sm:p-5 lg:p-6">
-              <h2 className={cn('line-clamp-3 font-serif tracking-[-0.012em]', i === 0 ? 'text-[clamp(1.7rem,2.8vw,2.7rem)]' : 'text-[1.2rem] sm:text-[1.5rem]', 'leading-[1.14]')}>{post.title}</h2>
+            <div className="relative p-3.5 sm:p-5 lg:p-6">
+              <h2 className={cn('line-clamp-3 font-serif tracking-[-0.012em]', i === 0 ? 'text-[clamp(1.7rem,2.8vw,2.7rem)]' : 'text-[1.1rem] sm:text-[1.5rem]', 'leading-[1.14]')}>{post.title.replace(/^Galeri (?=\S)/, '')}</h2>
               <p className="mt-1.5 text-[15px]">{post.gallery.length > 1 ? `${post.gallery.length} foto` : formatDate(post.publishedAt)}</p>
             </div>
           </Link>

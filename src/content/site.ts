@@ -1,9 +1,9 @@
 import type { Site } from '@/types/content'
 import { media } from './media'
 
-export const waUrl =
-  'https://wa.me/6281283849018?text=' +
-  encodeURIComponent('Assalamu’alaikum, saya ingin bertanya tentang penerimaan santri baru PPM Subulussalam.')
+const wa = (text: string) => `https://wa.me/6281283849018?text=${encodeURIComponent(text)}`
+export const waUrl = wa('Assalamu’alaikum, saya ingin bertanya tentang penerimaan santri baru PPM Subulussalam.')
+export const waWaliUrl = wa('Assalamu’alaikum, saya wali santri PPM Subulussalam dan ingin bertanya tentang anak saya.')
 
 export const site: Site = {
   name: 'Pondok Pesantren Modern Subulussalam',
@@ -49,9 +49,10 @@ export const site: Site = {
     { label: 'Berita', url: '/berita' },
   ],
   cta: { label: 'Daftar santri baru', url: '/penerimaan-santri-baru' },
+  login: { label: 'Login wali santri', url: '/wali-santri' },
   whatsapp: { label: 'WhatsApp', url: waUrl, newTab: true },
   phones: ['0813-7365-2839', '0853-5608-2377'],
-  address: ['Kp. Panyalai, Nagari Lubuk Pandan', 'Kec. 2x11 Enam Lingkung, Padang Pariaman', 'Sumatera Barat 25584'],
+  address: ['Kp. Panyalai, Nagari Lubuk Pandan', 'Kec. 2x11 Enam Lingkung', 'Padang Pariaman, Sumatera Barat 25584'],
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=Pondok+Pesantren+Modern+Subulussalam+Lubuk+Pandan+Padang+Pariaman',
   instagram: { label: 'Instagram', url: 'https://www.instagram.com/ppm_subulussalam/', newTab: true },
 }
