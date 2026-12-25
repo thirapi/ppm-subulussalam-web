@@ -250,5 +250,6 @@ export type Site = {
   address: string[]
   mapUrl: string
   instagram: LinkField
-  login: LinkField
+  /** Tanpa url, tombolnya tampil tetapi belum membuka apa pun. */
+  login: { label: string; url?: string }
 }

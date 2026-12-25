@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { CMSLink } from '@/components/CMSLink'
 import { Fold } from '@/components/Fold'
+import { LoginButton } from '@/components/LoginButton'
 import { SocialLinks } from '@/components/SocialLinks'
 import { getSite } from '@/lib/content'
 import type { NavItem } from '@/types/content'
@@ -33,7 +34,7 @@ export async function Footer() {
             ))}
           </address>
           <SocialLinks links={[site.whatsapp, site.instagram]} className="mt-6" />
-          <CMSLink link={site.login} variant="text" className="mt-4" />
+          <LoginButton login={site.login} className="mt-4 hover:underline" />
         </div>
         <nav aria-label="Menu bawah" >
           <div className="line border-t md:hidden">

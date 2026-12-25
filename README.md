@@ -50,7 +50,7 @@ Blok disusun ulang di layar sempit, tidak sekadar ditumpuk: `tour` menempelkan f
 `rowList` grid dengan lebih dari tiga butir dan footer memakai `Fold`, berita dan `related` menjadi baris bergambar kecil, galeri dua kolom.
 
 Judul memakai `components/Title.tsx`: di ponsel mengecil seperlunya supaya tidak pecah baris sampai 360px; `\n` di isi menentukan
-tempat memotong. Halaman `wali-santri` masih penanda; ganti `login.url` di `content/site.ts` bila portalnya sudah ada.
+tempat memotong. Tombol Login belum punya tujuan; isi `login.url` di `content/site.ts` bila sistemnya sudah ada.
 
 ## Susunan halaman
 

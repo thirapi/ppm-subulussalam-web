@@ -125,7 +125,7 @@
     }
   }
   .top-shade {
-    @apply absolute inset-x-0 top-0 h-48 bg-[linear-gradient(rgba(6,30,21,.8),rgba(6,30,21,.55)_45%,rgba(6,30,21,0))];
+    @apply absolute inset-x-0 top-0 h-48 bg-[linear-gradient(rgba(6,30,21,.84),rgba(6,30,21,.62)_45%,rgba(6,30,21,0))];
   }
 
   .wrap {

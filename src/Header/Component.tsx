@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { UserRound } from 'lucide-react'
 import { CMSLink } from '@/components/CMSLink'
+import { LoginButton } from '@/components/LoginButton'
 import { getSite } from '@/lib/content'
 import { DesktopNav, MobileNav } from './Nav.client'
 import { HeaderShell } from './Shell.client'
@@ -17,15 +17,12 @@ export async function Header() {
         </Link>
         <DesktopNav items={site.nav} />
         <div className="flex h-full items-center">
-          <CMSLink link={site.login} className="mr-1 hidden min-h-12 min-w-12 items-center justify-center gap-2 font-medium whitespace-nowrap hover:text-(--accent) lg:inline-flex xl:mr-6">
-            <UserRound size={20} aria-hidden />
-            <span className="sr-only xl:not-sr-only">{site.login.label}</span>
-          </CMSLink>
+          <LoginButton login={site.login} className="mr-4 hidden font-medium hover:text-(--accent) lg:inline-flex lg:max-xl:text-[15px] xl:mr-6" />
           <CMSLink link={site.cta} className="header-cta inline-flex min-h-11 items-center rounded-md px-4 font-semibold whitespace-nowrap lg:max-xl:text-[15px] lg:min-h-12 lg:px-5">
             <span className="lg:hidden">Daftar</span>
             <span className="hidden lg:inline">{site.cta.label}</span>
           </CMSLink>
-          <MobileNav items={site.nav} cta={site.cta} login={site.login} whatsapp={site.whatsapp} instagram={site.instagram} />
+          <MobileNav items={site.nav} cta={site.cta} login={site.login} whatsapp={site.whatsapp} />
         </div>
       </div>
     </HeaderShell>

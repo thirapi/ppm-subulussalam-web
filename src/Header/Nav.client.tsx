@@ -1,13 +1,14 @@
 'use client'
 
-import { ArrowRight, ChevronDown, Menu, UserRound, X } from 'lucide-react'
+import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { CMSLink } from '@/components/CMSLink'
 import { Media } from '@/components/Media'
+import { LoginButton } from '@/components/LoginButton'
 import { SocialIcon } from '@/components/SocialLinks'
 import { cn } from '@/lib/cn'
-import type { LinkField, NavItem } from '@/types/content'
+import type { LinkField, NavItem, Site } from '@/types/content'
 
 /** Alamat halaman tanpa garis miring di akhir (situs statis memakainya). */
 const useCurrentPath = () => usePathname().replace(/(.)\/$/, '$1')
@@ -136,13 +137,20 @@ function NavPanel({ item, path, animate, onNavigate }: { item: NavItem; path: st
   )
 }
 
-type MobileProps = { items: NavItem[]; cta: LinkField; login: LinkField; whatsapp: LinkField; instagram: LinkField }
+type MobileProps = { items: NavItem[]; cta: LinkField; login: Site['login']; whatsapp: LinkField }
 
-export function MobileNav({ items, cta, login, whatsapp, instagram }: MobileProps) {
+export function MobileNav({ items, cta, login, whatsapp }: MobileProps) {
   const path = useCurrentPath()
   const [open, setOpen] = useState(false)
 
   useEffect(() => setOpen(false), [path])
+  // Layar melebar ke ukuran desktop (tablet diputar): tutup, supaya halaman tidak tetap terkunci.
+  useEffect(() => {
+    const desktop = matchMedia('(width >= 64rem)')
+    const close = () => desktop.matches && setOpen(false)
+    desktop.addEventListener('change', close)
+    return () => desktop.removeEventListener('change', close)
+  }, [])
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
     const key = (event: KeyboardEvent) => event.key === 'Escape' && setOpen(false)
@@ -199,21 +207,12 @@ export function MobileNav({ items, cta, login, whatsapp, instagram }: MobileProp
           <div className="menu-foot">
             <div className="buttons">
               <CMSLink link={cta} variant="primary" onClick={() => setOpen(false)} />
-              <CMSLink link={login} variant="outline" onClick={() => setOpen(false)} className="gap-2.5 border-line text-green hover:bg-tint">
-                <UserRound size={19} aria-hidden />
-                {login.label}
-              </CMSLink>
+              <LoginButton login={login} className="rounded-md border border-line px-6 py-3 text-green hover:bg-tint" />
             </div>
-            <div className="mt-3 flex items-center justify-between">
-              <CMSLink link={whatsapp} className="inline-flex min-h-12 items-center gap-3 font-semibold">
-                <SocialIcon url={whatsapp.url} size={24} />
-                Tanya panitia
-              </CMSLink>
-              <CMSLink link={instagram} className="-mr-3 grid size-12 place-items-center">
-                <SocialIcon url={instagram.url} size={24} />
-                <span className="sr-only">{instagram.label}</span>
-              </CMSLink>
-            </div>
+            <CMSLink link={whatsapp} className="mx-auto mt-3 flex min-h-12 w-fit items-center gap-3 px-3 font-semibold">
+              <SocialIcon url={whatsapp.url} size={24} />
+              Hubungi kami
+            </CMSLink>
           </div>
         </nav>
       )}

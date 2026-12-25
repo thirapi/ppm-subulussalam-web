@@ -2,7 +2,7 @@ import { ar, doc, h, p, quote, ul } from '@/lib/lexical'
 import type { CtaBlock, LexicalNode, Page, RelatedBlock } from '@/types/content'
 import { media } from './media'
 import proseData from './prose.json'
-import { site, waUrl, waWaliUrl } from './site'
+import { site, waUrl } from './site'
 
 /** Teks asli dari website lama, per halaman: [jenis, isi]. */
 const prose = proseData as unknown as Record<string, [string, string][]>
@@ -477,19 +477,6 @@ export const pages: Page[] = [
       },
       { blockType: 'related', heading: 'Bagaimana misi ini dijalankan', items: [cards.kurikulum, cards.program, cards.keseharian] },
     ],
-  },
-  {
-    // Portal wali santri belum ada. Bila sudah, arahkan `login.url` di site.ts ke alamat portalnya.
-    slug: 'wali-santri',
-    title: 'Login wali santri',
-    hero: {
-      type: 'page',
-      heading: 'Login wali santri',
-      lead: 'Portal wali santri belum dibuka. Untuk kabar dan perkembangan santri, hubungi pondok lewat WhatsApp.',
-      media: media.makan,
-      links: [{ label: 'Tanya lewat WhatsApp', url: waWaliUrl, newTab: true }],
-    },
-    layout: [{ blockType: 'related', heading: 'Kabar dari pondok', items: [cards.keseharian, cards.fasilitas, cards.program] }],
   },
   {
     slug: 'sambutan-ketua-yayasan',
