@@ -18,7 +18,7 @@ export function Split({ heading, link, content, list, media, tone, anchor }: Spl
             <ul className="line mt-8 grid border-t first:mt-0 sm:grid-cols-2 sm:gap-x-10">
               {list.map((item) => (
                 <li key={item} className="line border-b py-2.5 sm:py-3">
-                  {item.split(/(\S+-\S+)/).map((part, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{part}</span> : part))}
+                  {item}
                 </li>
               ))}
             </ul>

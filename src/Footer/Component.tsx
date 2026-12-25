@@ -7,10 +7,10 @@ import type { NavItem } from '@/types/content'
 
 function Links({ item }: { item: NavItem }) {
   return (
-    <ul className="max-md:grid max-md:grid-cols-2 max-md:gap-x-5">
+    <ul className="max-md:grid max-md:grid-cols-[auto_auto] max-md:justify-between max-md:gap-x-4">
       {item.children?.map((child) => (
         <li key={child.url}>
-          <CMSLink link={child} className="muted block py-2.5 hover:text-white hover:underline md:py-1.5" />
+          <CMSLink link={child} className="muted block py-2.5 whitespace-nowrap max-sm:text-[15px] md:whitespace-normal hover:text-white hover:underline md:py-1.5" />
         </li>
       ))}
     </ul>

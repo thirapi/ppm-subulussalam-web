@@ -8,6 +8,7 @@ import { RichText } from '@/components/RichText'
 import { Section, SectionHead } from '@/components/Section'
 import { cn } from '@/lib/cn'
 import { formatDate, getPost, getPosts } from '@/lib/content'
+import { plainText } from '@/lib/phrases'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -18,7 +19,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getPost((await params).slug)
   if (!post) return {}
-  return { title: post.title, description: post.excerpt, openGraph: { images: post.cover ? [post.cover.url] : [] } }
+  return { title: plainText(post.title), description: plainText(post.excerpt), openGraph: { images: post.cover ? [post.cover.url] : [] } }
 }
 
 export default async function PostPage({ params }: Props) {

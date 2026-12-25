@@ -1,14 +1,17 @@
 import 'server-only'
-import { pages } from '@/content/pages'
+import { pages as pagesData } from '@/content/pages'
 import postsData from '@/content/posts.json'
-import { site } from '@/content/site'
+import { site as siteData } from '@/content/site'
+import { keepAll, keepPhrases } from './phrases'
 import type { Page, Post, Site } from '@/types/content'
 
 /**
  * Satu-satunya pintu data website. Saat pindah ke Payload, ganti isi fungsi di
  * file ini dengan payload.find(); komponen tidak perlu disentuh.
  */
-const posts = postsData as unknown as Post[]
+const site = keepAll(siteData)
+const pages = keepAll(pagesData)
+const posts = keepAll(postsData as unknown as Post[])
 
 export async function getSite(): Promise<Site> {
   return site
@@ -32,4 +35,4 @@ export async function getPost(slug: string): Promise<Post | undefined> {
 }
 
 export const formatDate = (iso: string) =>
-  new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso))
+  keepPhrases(new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso)))

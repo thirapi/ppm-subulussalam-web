@@ -75,3 +75,8 @@ deretan foto), Melbourne (berita), Harvard dan RLA (gerak masuk), Unhas (dasar t
 
 Yang perlu disesuaikan saat itu: Payload menyimpan daftar teks (`list`, `address`, `phones`) sebagai array objek,
 bukan array string.
+
+## Istilah yang tidak boleh terpotong
+
+`src/lib/phrases.ts` menjaga istilah seperti "Padang Pariaman" atau "Juara 1" tetap sebaris. Diterapkan otomatis ke semua isi di
+`lib/content.ts`; tambahkan istilah baru ke daftarnya.

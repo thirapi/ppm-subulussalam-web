@@ -11,7 +11,7 @@ export function WordLists({ heading, groups, tone, anchor }: WordListsBlock) {
         {groups.map((group) => (
           <div key={group.title} data-reveal="" className="border-t-2 border-current pt-5">
             <h3 className="muted text-lg">{group.title}</h3>
-            <p className="mt-3 font-serif text-[clamp(1.5rem,2.1vw,2rem)] leading-[1.32] tracking-[-0.012em]">{group.items.join(', ')}</p>
+            <p className="mt-3 font-serif text-[clamp(1.5rem,2.1vw,2rem)] leading-[1.32] tracking-[-0.012em]">{group.items.map((item) => item.replaceAll(' ', '\u00a0')).join(', ')}</p>
           </div>
         ))}
       </div>

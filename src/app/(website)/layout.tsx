@@ -5,6 +5,7 @@ import { Footer } from '@/Footer/Component'
 import { Header } from '@/Header/Component'
 import { RevealObserver } from '@/components/RevealObserver.client'
 import { getSite } from '@/lib/content'
+import { plainText } from '@/lib/phrases'
 import './globals.css'
 
 const serif = Newsreader({ subsets: ['latin'], axes: ['opsz'], variable: '--font-newsreader' })
@@ -15,8 +16,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const site = await getSite()
   return {
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3100'),
-    title: { default: site.name, template: `%s | ${site.shortName}` },
-    description: site.description,
+    title: { default: plainText(site.name), template: `%s | ${plainText(site.shortName)}` },
+    description: plainText(site.description),
     // Pratinjau di GitHub Pages jangan bersaing dengan situs resmi di mesin pencari.
     ...(process.env.GITHUB_PAGES === 'true' && { robots: { index: false, follow: false } }),
   }

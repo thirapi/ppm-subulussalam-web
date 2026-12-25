@@ -22,7 +22,7 @@ const isPoster = ({ cover }: Post) => Boolean(cover && cover.height > cover.widt
 
 export function PostCard({ post }: { post: Post }) {
   return (
-    <Link href={`/berita/${post.slug}`} className="group grid grid-cols-[1fr_6.5rem] items-start gap-5 py-5 sm:block sm:py-0">
+    <Link href={`/berita/${post.slug}`} className="group grid grid-cols-[minmax(0,1fr)_5.75rem] items-start gap-5 py-5 sm:block sm:py-0">
       {post.cover && <Media media={{ ...post.cover, alt: '' }} sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 104px" className="order-last aspect-square rounded-md sm:rounded-xl" imgClassName="zoom" />}
       <div>
         <h3 className="line-clamp-4 font-serif text-xl leading-[1.2] font-medium underline-offset-4 group-hover:underline sm:mt-4 sm:text-[1.4rem]">{post.title}</h3>
@@ -84,8 +84,8 @@ function Mosaic({ posts }: { posts: Post[] }) {
           <Link href={`/berita/${post.slug}`} className="group relative flex h-full items-end overflow-hidden rounded-2xl bg-green-deep text-white">
             {post.cover && <Media media={{ ...post.cover, alt: '' }} sizes={i === 0 ? '(min-width: 1024px) 800px, 100vw' : '(min-width: 1024px) 600px, 50vw'} className="absolute inset-0" imgClassName="zoom" />}
             <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(6,30,21,.92)_0%,rgba(6,30,21,.66)_34%,rgba(6,30,21,0)_72%)]" />
-            <div className="relative p-3.5 sm:p-5 lg:p-6">
-              <h2 className={cn('line-clamp-3 font-serif tracking-[-0.012em]', i === 0 ? 'text-[clamp(1.7rem,2.8vw,2.7rem)]' : 'text-[1.1rem] sm:text-[1.5rem]', 'leading-[1.14]')}>{post.title.replace(/^Galeri (?=\S)/, '')}</h2>
+            <div className="relative p-3 sm:p-5 lg:p-6">
+              <h2 className={cn('line-clamp-3 font-serif tracking-[-0.012em]', i === 0 ? 'text-[clamp(1.7rem,2.8vw,2.7rem)]' : 'text-[1.02rem] sm:text-[1.5rem]', 'leading-[1.14]')}>{post.title.replace(/^Galeri (?=\S)/, '')}</h2>
               <p className="mt-1.5 text-[15px]">{post.gallery.length > 1 ? `${post.gallery.length} foto` : formatDate(post.publishedAt)}</p>
             </div>
           </Link>
@@ -107,7 +107,7 @@ function SplitNews({ posts: [first, ...rest] }: { posts: Post[] }) {
       <ul>
         {rest.map((post) => (
           <li key={post.id} className="line border-b first:-mt-5 last:border-b-0" data-reveal="">
-            <Link href={`/berita/${post.slug}`} className="group grid grid-cols-[1fr_6.5rem] items-start gap-5 py-5 sm:grid-cols-[1fr_8.5rem]">
+            <Link href={`/berita/${post.slug}`} className="group grid grid-cols-[minmax(0,1fr)_5.75rem] items-start gap-5 py-5 sm:grid-cols-[1fr_8.5rem]">
               <div>
                 <h3 className="line-clamp-3 font-serif text-xl leading-[1.2] font-medium underline-offset-4 group-hover:underline">{post.title}</h3>
                 <p className="muted mt-2 text-[15px]">{formatDate(post.publishedAt)}</p>
