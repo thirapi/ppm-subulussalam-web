@@ -16,7 +16,7 @@ function HomeHero({ hero }: { hero: Extract<Hero, { type: 'home' }> }) {
         <div className="top-shade" />
         <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(6,30,21,.93)_0%,rgba(6,30,21,.7)_38%,rgba(6,30,21,.08)_75%)]" />
         <div className="wrap relative pt-40 pb-10 md:pb-14">
-          <Title as="h1" max={41} min={24} className="h1 rise max-w-[17ch]">{hero.heading}</Title>
+          <Title as="h1" max={35} min={21} className="h1 rise max-w-[17ch]">{hero.heading}</Title>
           <div className="rise rise-2 mt-6 flex flex-col gap-7 md:flex-row md:items-end md:justify-between md:gap-12">
             <p className="max-w-[46ch] text-lg md:text-xl">{hero.lead}</p>
             <div className="buttons shrink-0">
@@ -56,13 +56,15 @@ function PageHero({ hero }: { hero: Extract<Hero, { type: 'page' }> }) {
       ))}
     </div>
   )
+  // Istilah panjang ("Madrasah Tsanawiyah") boleh jadi dua baris di sini: kolomnya setengah layar.
+  const title = heading.replace(/[^ \n]{15,}/g, (phrase) => phrase.replaceAll('\u00a0', ' '))
   const text = (
     <>
-      <Title as="h1" max={41} min={24} className="h1 rise max-w-[14ch]">{heading}</Title>
+      <Title as="h1" max={35} min={21} className="h1 rise max-w-[14ch]">{title}</Title>
       {lead && <p className="muted rise rise-2 mt-6 max-w-[52ch] text-lg md:text-xl">{lead}</p>}
       {person && (
         <p className="rise rise-2 mt-7">
-          <span className="block font-serif text-[1.65rem] leading-tight tracking-[-0.012em] md:text-[2rem]">{person.name}</span>
+          <span className="block font-display text-[1.386rem] leading-tight tracking-[-0.012em] md:text-[1.68rem]">{person.name}</span>
           <span className="muted mt-1 block text-lg">{person.role}</span>
         </p>
       )}
@@ -81,7 +83,7 @@ function PageHero({ hero }: { hero: Extract<Hero, { type: 'page' }> }) {
     return (
       <div className={media ? 'bg-paper' : 'bg-tint'}>
         <div className="wrap grid items-end gap-x-14 gap-y-6 pt-10 pb-9 md:pt-24 md:pb-16 lg:grid-cols-[7fr_5fr]">
-          <Title as="h1" max={41} min={24} className="h1 rise max-w-[15ch]">{heading}</Title>
+          <Title as="h1" max={35} min={21} className="h1 rise max-w-[15ch]">{heading}</Title>
           <div className="lg:pb-2">
             {lead && <p className="muted rise rise-2 max-w-[46ch] text-lg md:text-xl">{lead}</p>}
             {buttons}

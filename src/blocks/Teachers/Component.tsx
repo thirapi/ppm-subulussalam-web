@@ -11,7 +11,7 @@ export function Teachers({ heading, intro, people, tone, anchor }: TeachersBlock
         {people.map((person, i) => (
           <li key={i} className="w-[56vw] max-w-[264px] shrink-0 snap-start sm:w-[264px]">
             <Portrait person={person} sizes="264px" />
-            <h3 className="mt-4 font-serif text-[1.2rem] leading-[1.2] font-medium md:text-[1.35rem]">{person.name}</h3>
+            <h3 className="mt-4 font-display text-[1.008rem] leading-[1.27] md:text-[1.134rem]">{person.name}</h3>
             <p className="muted mt-1 leading-snug max-md:text-[15px]">{person.role}</p>
           </li>
         ))}

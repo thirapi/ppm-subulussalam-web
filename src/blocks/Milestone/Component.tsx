@@ -9,8 +9,8 @@ export function Milestone({ value, label, text, items, tone, anchor }: Milestone
     <Section tone={tone} anchor={anchor}>
       <div data-reveal="" className="grid items-end gap-x-14 gap-y-5 lg:grid-cols-[7fr_5fr]">
         <h2>
-          <span className="block font-serif text-[clamp(3.9rem,12.5vw,11rem)] leading-[0.9] tracking-[-0.045em] text-green">{value}</span>
-          <Title as="span" max={26} min={19} className="mt-4 block font-serif text-[clamp(1.6rem,2.4vw,2.3rem)] leading-tight tracking-[-0.015em]">{label}</Title>
+          <span className="block font-display text-[clamp(3.276rem,10.5vw,9.24rem)] leading-[0.97] tracking-[-0.045em] text-green">{value}</span>
+          <Title as="span" max={22} min={16} className="mt-4 block font-display text-[clamp(1.344rem,2.016vw,1.932rem)] leading-tight tracking-[-0.015em]">{label}</Title>
         </h2>
         <p className="muted max-w-[44ch] text-lg lg:pb-1.5">{text}</p>
       </div>

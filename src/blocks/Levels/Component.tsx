@@ -14,7 +14,7 @@ export function Levels(props: LevelsBlock) {
         {items.map((item) => (
           <article key={item.title} data-reveal="">
             <Media media={item.media} sizes="(min-width: 768px) 50vw, 100vw" className="aspect-[3/2] rounded-2xl" />
-            <h3 className="mt-6 font-serif text-[2.1rem] leading-tight tracking-[-0.015em]">{item.title}</h3>
+            <h3 className="mt-6 font-display text-[1.764rem] leading-tight tracking-[-0.015em]">{item.title}</h3>
             <p className="muted text-lg">{item.subtitle}</p>
             <dl className="line mt-5 border-t">
               {item.facts.map((fact) => (

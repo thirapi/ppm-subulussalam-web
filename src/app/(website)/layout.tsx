@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Amiri, Instrument_Sans, Newsreader } from 'next/font/google'
+import { Amiri, Montserrat } from 'next/font/google'
 import type { ReactNode } from 'react'
 import { Footer } from '@/Footer/Component'
 import { Header } from '@/Header/Component'
@@ -8,8 +8,7 @@ import { getSite } from '@/lib/content'
 import { plainText } from '@/lib/phrases'
 import './globals.css'
 
-const serif = Newsreader({ subsets: ['latin'], axes: ['opsz'], variable: '--font-newsreader' })
-const sans = Instrument_Sans({ subsets: ['latin'], variable: '--font-instrument' })
+const sans = Montserrat({ subsets: ['latin'], variable: '--font-montserrat' })
 const arabic = Amiri({ subsets: ['arabic'], weight: '400', variable: '--font-amiri', preload: false })
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -25,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function WebsiteLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="id" className={`${serif.variable} ${sans.variable} ${arabic.variable}`}>
+    <html lang="id" className={`${sans.variable} ${arabic.variable}`}>
       <body>
         <a href="#isi" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-gold focus:px-4 focus:py-3">
           Langsung ke isi

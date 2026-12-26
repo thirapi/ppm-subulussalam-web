@@ -15,7 +15,7 @@ export function DayPicker({ items }: { items: ScheduleDayBlock['items'] }) {
         {items.map((item) => (
           <li key={item.time} className="w-[80%] max-w-[380px] shrink-0 snap-start">
             <Media media={item.media} sizes="80vw" className="aspect-[4/3] rounded-lg" />
-            <p className="mt-4 font-serif text-4xl tabular-nums">{item.time}</p>
+            <p className="mt-4 font-display text-[1.89rem]">{item.time}</p>
             <p className="mt-1 text-lg font-semibold">{item.title}</p>
             <p className="muted mt-1">{item.description}</p>
           </li>
@@ -30,7 +30,7 @@ export function DayPicker({ items }: { items: ScheduleDayBlock['items'] }) {
               data-index={i}
               className={cn('flex min-h-[46vh] flex-col justify-center transition-opacity duration-500', i === active ? 'opacity-100' : 'opacity-35')}
             >
-              <p className={cn('font-serif text-[clamp(4rem,7vw,6.5rem)] leading-none tracking-[-0.03em] tabular-nums transition-colors duration-500', i === active && 'text-green')}>{item.time}</p>
+              <p className={cn('font-display text-[clamp(3.36rem,5.88vw,5.46rem)] leading-[1.06] tracking-[-0.03em] transition-colors duration-500', i === active && 'text-green')}>{item.time}</p>
               <h3 className="mt-4 text-2xl font-semibold">{item.title}</h3>
               <p className="muted mt-1 max-w-[34ch] text-lg">{item.description}</p>
             </li>

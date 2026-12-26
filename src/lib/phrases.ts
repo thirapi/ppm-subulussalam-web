@@ -15,7 +15,7 @@ Nabi Muhammad|Allah Subhanahu|Allah SWT|Wa Ta’ala|‘alaihi wasallam|Rasul Utu
 Shalat Tahajjud|Shalat Shubuh|Shalat Zhuhur|Shalat Ashar|Shalat Maghrib|Shalat Isya|Shalat Wajib|Shalat Berjamaah
 Life Skill|Life Skills|Soft Skill|Soft Skills|Public Speaking|Deep Learning|Problem Solving|Boarding School|Digital Literacy|Mini Market|Mini Soccer|Market Day|Tapak Suci|Sepak Bola|Tenis Meja|Tata Boga|Ruang Podcast|Ruang Siaran|Ruang Kelas|Bus Santri
 Cerdas Cermat|Cerdas Qur’an|Bintang Qur’an|Pencak Silat|Bedah Buku|Tim Soshum|Kakak Asuh|Duta Dakwah|Buku Bulanan|Apel Pagi|Tanggung Jawab|Bertanggung Jawab|Kerja Keras|Kerja Sama|Terima Kasih|Daya Saing|Masa Depan|Sejak Dini|Rasa Syukur|Rasa Bangga|Doa Bersama|Civitas Akademika|Sarana Prasarana|Sumber Daya|Salah Satu|Tidak Hanya|Sepanjang Hayat|Ilmu Pengetahuan|Ilmu Diniyah|Ilmu Umum
-Milad MTI Canduang|MTI Canduang|Galaksi Fourpa CUP|Galaksi Fourpa|Universitas Al-Azhar|Bidang Studi|Bedah Buku Bulanan|PIJAR SUBEX|Cabang Dinas|Kemenag Sumbar|Al Kautsar|Bintang Quran|M Foundation|V-Cot SMA|IPA Competition|PAI Competition|Olimpiade Sains|Archery Merdeka|Piala Gubernur|Tingkat Provinsi|Tingkat Kabupaten|Tingkat Nasional|Tingkat Wilayah
+MTI Canduang|Galaksi Fourpa CUP|Galaksi Fourpa|Universitas Al-Azhar|Bidang Studi|Bedah Buku Bulanan|PIJAR SUBEX|Cabang Dinas|Kemenag Sumbar|Al Kautsar|Bintang Quran|M Foundation|V-Cot SMA|IPA Competition|PAI Competition|Olimpiade Sains|Archery Merdeka|Piala Gubernur|Tingkat Provinsi|Tingkat Kabupaten|Tingkat Nasional|Tingkat Wilayah
 Kompetensi Lulusan|Program Unggulan|Visi dan Misi|Makna Santri|Kegiatan Harian|Uang Pendaftaran|Pas Foto|Liputan PPMS|Google Maps|Siap UTBK|Kurikulum Nasional
 `
   .trim()

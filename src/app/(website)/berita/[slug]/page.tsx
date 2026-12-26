@@ -37,7 +37,7 @@ export default async function PostPage({ params }: Props) {
     <>
       <article className="wrap pt-5 pb-14 md:pt-12 md:pb-24">
         <CMSLink link={back} variant="text" />
-        <h1 className="rise mt-4 max-w-[24ch] font-serif text-[clamp(2.05rem,4.8vw,4.3rem)] leading-[1.04] tracking-[-0.024em]">{post.title}</h1>
+        <h1 className="rise mt-4 max-w-[24ch] font-display text-[clamp(1.722rem,4.032vw,3.612rem)] leading-[1.11] tracking-[-0.024em]">{post.title}</h1>
         <p className="muted rise rise-2 mt-5">{formatDate(post.publishedAt)}</p>
         {cover && !album && landscape && (
           <Image

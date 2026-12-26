@@ -11,8 +11,9 @@
   --color-night: #0f1c30;
   --color-gold: #f2c53d;
   --color-gold-soft: #f8d876;
-  --font-serif: var(--font-newsreader), Georgia, serif;
-  --font-sans: var(--font-instrument), var(--font-amiri), system-ui, sans-serif;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.1875rem;
+  --font-sans: var(--font-montserrat), var(--font-amiri), system-ui, sans-serif;
   --font-arabic: var(--font-amiri), serif;
 }
 
@@ -29,7 +30,7 @@
   }
   body {
     overflow-x: clip;
-    @apply bg-paper font-sans text-[17px] leading-[1.6] text-ink antialiased;
+    @apply bg-paper font-sans text-base leading-[1.65] text-ink antialiased;
   }
   h1,
   h2,
@@ -52,6 +53,12 @@
       transition: none !important;
     }
   }
+}
+
+/* Judul dan angka besar: Montserrat tebal. */
+@utility font-display {
+  font-family: var(--font-sans);
+  font-weight: 600;
 }
 
 /* Daftar geser yang menempel ke tepi layar tetapi sejajar dengan isi. */
@@ -179,7 +186,7 @@
   }
   .menu-row {
     min-height: clamp(3.5rem, 9.4svh, 5rem);
-    font-size: clamp(2rem, 4.4svh, 2.375rem);
+    font-size: clamp(1.625rem, 3.6svh, 2rem);
     @apply leading-none tracking-[-0.018em];
     transition:
       opacity 0.25s,
@@ -286,13 +293,13 @@
     @apply mx-auto w-full max-w-[1240px] px-5 md:px-8;
   }
   .h1 {
-    @apply font-serif text-[clamp(2.6rem,5.4vw+0.6rem,5rem)] leading-[1.02] font-normal tracking-[-0.025em];
+    @apply font-display text-[clamp(2.1rem,4.4vw+0.5rem,4.1rem)] leading-[1.09] tracking-[-0.025em];
   }
   .h2 {
-    @apply font-serif text-[clamp(2rem,2.6vw+1rem,3.1rem)] leading-[1.08] font-normal tracking-[-0.02em];
+    @apply font-display text-[clamp(1.7rem,2.1vw+0.85rem,2.6rem)] leading-[1.15] tracking-[-0.02em];
   }
   .h3 {
-    @apply font-serif text-[1.55rem] leading-[1.18] font-medium tracking-[-0.01em];
+    @apply font-display text-[1.3rem] leading-[1.25] tracking-[-0.01em];
   }
   /* Judul yang muat satu baris di ponsel; lihat components/Title.tsx. */
   .fit {
@@ -392,7 +399,7 @@
     margin-top: 1.1em;
   }
   .prose-ppm h2 {
-    @apply mt-[1.7em] font-serif text-[1.7rem] leading-tight font-medium tracking-[-0.01em];
+    @apply mt-[1.7em] font-display text-[1.45rem] leading-tight tracking-[-0.01em];
   }
   .prose-ppm h3 {
     @apply mt-[1.5em] text-lg font-semibold;
@@ -404,7 +411,7 @@
     @apply list-decimal space-y-1.5 pl-5;
   }
   .prose-ppm blockquote {
-    @apply border-l-2 border-green pl-5 font-serif text-[1.35rem] leading-snug;
+    @apply border-l-2 border-green pl-5 font-sans text-[1.15rem] font-medium leading-normal;
   }
   .prose-ppm [lang='ar'] {
     @apply my-10 border-y border-line py-7 text-center font-arabic text-[clamp(1.9rem,3.4vw,2.7rem)] leading-[2];

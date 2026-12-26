@@ -43,7 +43,7 @@ export function ScheduleTable({ groups, note, anchor }: ScheduleTableBlock) {
                 <tbody>
                   {group.items.map((item) => (
                     <tr key={item.time} data-reveal="" className="border-b border-current/20">
-                      <th scope="row" className="time w-[5.25rem] py-5 pr-3 text-left align-baseline font-serif text-[1.9rem] leading-none font-normal tracking-[-0.02em] tabular-nums md:w-52 md:text-[3.2rem]">
+                      <th scope="row" className="time w-[5.25rem] py-5 pr-3 text-left align-baseline font-display text-[1.596rem] leading-[1.06] tracking-[-0.02em] md:w-52 md:text-[2.688rem]">
                         {item.time}
                       </th>
                       <td className="py-5 align-baseline text-balance max-sm:tracking-[-0.01em] md:text-xl">

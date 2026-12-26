@@ -118,7 +118,7 @@ function NavPanel({ item, path, animate, onNavigate }: { item: NavItem; path: st
                 <CMSLink
                   link={child}
                   onClick={onNavigate}
-                  className={cn('group flex items-center justify-between gap-4 py-4 font-serif text-[1.45rem] leading-tight tracking-[-0.01em] hover:text-green', child.url === path && 'text-green')}
+                  className={cn('group flex items-center justify-between gap-4 py-4 font-display text-[1.05rem] xl:text-[1.2rem] leading-tight tracking-[-0.01em] hover:text-green', child.url === path && 'text-green')}
                 >
                   {child.label}
                   <ArrowRight
@@ -215,7 +215,7 @@ export function MobileNav({ items, cta, login, whatsapp }: MobileProps) {
           <ul className="menu-list" data-focus={section ? '' : undefined}>
             {items.map((item, i) => {
               const expanded = open && section === item.label
-              const row = 'menu-row flex w-full items-center justify-between gap-5 text-left font-serif'
+              const row = 'menu-row flex w-full items-center justify-between gap-5 text-left font-display'
               return (
                 <li key={item.label} className="menu-item" style={{ '--i': i } as CSSProperties} data-current={expanded || undefined}>
                   {item.url ? (

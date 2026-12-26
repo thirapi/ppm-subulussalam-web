@@ -9,7 +9,7 @@ export function Steps({ heading, steps, tone, anchor }: StepsBlock) {
       <ol className="grid md:grid-cols-2 md:gap-x-10 md:gap-y-12 lg:grid-cols-4">
         {steps.map((step, i) => (
           <li key={step.title} data-reveal="" style={{ transitionDelay: `${i * 110}ms` }} className="line grid grid-cols-[3.5rem_1fr] border-b py-6 first:pt-0 last:border-b-0 md:block md:border-0 md:p-0">
-            <span className="font-serif text-6xl leading-none text-green md:text-[5.5rem]" aria-hidden>
+            <span className="font-display text-[3.15rem] leading-[1.06] text-green md:text-[4.62rem]" aria-hidden>
               {i + 1}
             </span>
             <div className="md:mt-5">

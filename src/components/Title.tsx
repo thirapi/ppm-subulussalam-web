@@ -13,15 +13,15 @@ type Props = {
   reveal?: boolean
 }
 
-/** Lebar rata-rata satu huruf Newsreader terhadap ukurannya. */
-const LETTER = 0.5
+/** Lebar rata-rata satu huruf Montserrat tebal terhadap ukurannya. */
+const LETTER = 0.6
 
 /**
  * Judul yang di ponsel mengecil seperlunya supaya tidak pecah baris, sampai layar 360px.
  * Judul yang terlalu panjang untuk itu dibuat muat dua baris.
  * Baris baru (\n) di teks menentukan tempat memotong di ponsel; di layar lebar dibaca sebagai spasi.
  */
-export function Title({ as: Tag, children, className, max = 32, min = 21, inset = 40, reveal }: Props) {
+export function Title({ as: Tag, children, className, max = 28, min = 18, inset = 40, reveal }: Props) {
   const longest = Math.max(...children.split('\n').map((line) => line.length))
   const room = 360 - inset
   const oneLine = longest * LETTER

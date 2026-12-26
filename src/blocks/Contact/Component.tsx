@@ -14,9 +14,9 @@ export function Contact({ heading, rows, mapUrl, mapTitle, anchor }: ContactBloc
             <div key={row.link.label} data-reveal="" className="line border-b py-4 lg:py-5">
               <dt className="muted">{row.label}</dt>
               <dd>
-                <CMSLink link={row.link} className="inline-flex items-center gap-3 py-1 font-serif text-[clamp(1.5rem,2.2vw,2.1rem)] leading-tight tracking-[-0.015em] underline decoration-1 underline-offset-[6px] hover:text-green hover:decoration-2">
+                <CMSLink link={row.link} className="inline-flex items-center gap-3 py-1 font-display text-[clamp(1.26rem,1.848vw,1.764rem)] leading-tight tracking-[-0.015em] underline decoration-1 underline-offset-[6px] hover:text-green hover:decoration-2">
                   <SocialIcon url={row.link.url} size={24} />
-                  <Title as="span" max={24} min={16} className={row.link.label.includes('\n') ? 'whitespace-pre-line text-[1.35rem]' : undefined}>
+                  <Title as="span" max={21} min={14} className={row.link.label.includes('\n') ? 'whitespace-pre-line text-[1.1rem] leading-[1.6]' : undefined}>
                     {row.link.label}
                   </Title>
                 </CMSLink>

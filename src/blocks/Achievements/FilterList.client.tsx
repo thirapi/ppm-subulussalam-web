@@ -33,7 +33,7 @@ export function FilterList({ groups }: Pick<AchievementsBlock, 'groups'>) {
       <div className="mt-9 space-y-12 lg:mt-12 lg:space-y-16" aria-live="polite">
         {shown.map((group) => (
           <div key={group.year} className="grid items-start gap-x-14 lg:grid-cols-[1fr_4fr]">
-            <h3 className="font-serif text-[clamp(2.4rem,4vw,3.6rem)] leading-none tracking-[-0.025em] tabular-nums max-lg:sticky max-lg:top-(--header) max-lg:z-10 max-lg:border-b-2 max-lg:bg-(--bg) max-lg:pt-4 max-lg:pb-3 lg:sticky lg:top-28">{group.year}</h3>
+            <h3 className="font-display text-[clamp(2.016rem,3.36vw,3.024rem)] leading-[1.06] tracking-[-0.025em] max-lg:sticky max-lg:top-(--header) max-lg:z-10 max-lg:border-b-2 max-lg:bg-(--bg) max-lg:pt-4 max-lg:pb-3 lg:sticky lg:top-28">{group.year}</h3>
             <ul key={level} className="fade-in border-ink lg:border-t-2">
               {group.items.map((item) => (
                 <li key={item.result + item.event} className="line grid grid-cols-[1fr_auto] gap-x-4 border-b py-3 md:gap-x-8 md:py-4 md:grid-cols-[11rem_1fr_8rem]">

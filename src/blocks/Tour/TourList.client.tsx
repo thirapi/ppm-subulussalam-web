@@ -19,7 +19,7 @@ export function TourList({ items }: { items: TourBlock['items'] }) {
       <ul ref={list}>
         {items.map((item) => (
           <li key={item.title} className="tour-item">
-            <Title as="h3" max={29} className="font-serif text-[clamp(1.8rem,2.4vw,2.5rem)] leading-[1.1] tracking-[-0.018em]">{item.title}</Title>
+            <Title as="h3" max={25} className="font-display text-[clamp(1.512rem,2.016vw,2.1rem)] leading-[1.17] tracking-[-0.018em]">{item.title}</Title>
             <p className="muted mt-3 max-w-[46ch] text-lg">{item.description}</p>
             {item.list && (
               <ul className="line mt-5 border-t">

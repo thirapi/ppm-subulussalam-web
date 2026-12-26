@@ -13,7 +13,7 @@ export function Leaders({ heading, intro, leads, others, tone, anchor }: Leaders
           <li key={i} data-reveal="" className="grid overflow-hidden rounded-2xl bg-tint sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:grid-cols-[360px_minmax(0,1fr)]">
             <Portrait person={person} sizes="(min-width: 1024px) 360px, (min-width: 640px) 40vw, 100vw" className="rounded-none max-sm:aspect-[4/5]" />
             <div className="flex flex-col justify-center px-5 pt-6 pb-5 sm:px-8 lg:px-14">
-              <h3 className="font-serif text-[clamp(1.65rem,2.6vw,2.5rem)] leading-[1.1] tracking-[-0.018em]">{person.name}</h3>
+              <h3 className="font-display text-[clamp(1.386rem,2.184vw,2.1rem)] leading-[1.17] tracking-[-0.018em]">{person.name}</h3>
               <p className="mt-2 font-semibold text-green">{person.role}</p>
               {person.bio && <p className="muted mt-4 max-w-[50ch] md:text-lg">{person.bio}</p>}
               {person.link && (
@@ -31,7 +31,7 @@ export function Leaders({ heading, intro, leads, others, tone, anchor }: Leaders
             <li key={i} data-reveal="" className="grid grid-cols-[7rem_minmax(0,1fr)] items-center gap-x-5 md:block">
               <Portrait person={person} sizes="(min-width: 768px) 380px, 120px" className="max-md:rounded-xl" />
               <div>
-                <h3 className="font-serif text-[1.35rem] leading-[1.2] font-medium md:mt-4 md:text-[1.55rem]">{person.name}</h3>
+                <h3 className="font-display text-[1.134rem] leading-[1.27] md:mt-4 md:text-[1.302rem]">{person.name}</h3>
                 <p className="mt-1 leading-snug text-green">{person.role}</p>
               </div>
             </li>

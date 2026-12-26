@@ -21,7 +21,7 @@ export function CallToAction({ heading, text, links, media }: CtaBlock) {
       )}
       <div data-reveal="" className={cn('wrap relative flex flex-col gap-8 pb-10 md:pb-20 lg:flex-row lg:items-end lg:justify-between lg:pt-40', media ? 'pt-[270px]' : 'pt-28')}>
         <div>
-          <Title as="h2" max={37} className="max-w-[16ch] font-serif text-[clamp(2.3rem,4.4vw,4.2rem)] leading-[1.03] tracking-[-0.024em]">{heading}</Title>
+          <Title as="h2" max={32} className="max-w-[16ch] font-display text-[clamp(1.932rem,3.696vw,3.528rem)] leading-[1.1] tracking-[-0.024em]">{heading}</Title>
           <p className="mt-5 max-w-[50ch] text-lg">{text}</p>
         </div>
         <div className="buttons shrink-0">

@@ -11,7 +11,7 @@ export function Highlight({ heading, link, story, rows, tone, anchor }: Highligh
       <div className="grid gap-x-14 gap-y-10 lg:grid-cols-[7fr_5fr]">
         <article data-reveal="">
           <Media media={story.media} sizes="(min-width: 1024px) 680px, 100vw" className="aspect-[3/2] rounded-2xl" />
-          <Title as="h3" className="mt-6 max-w-[26ch] font-serif text-[2rem] leading-[1.12] tracking-[-0.015em]">{story.title}</Title>
+          <Title as="h3" className="mt-6 max-w-[26ch] font-display text-[1.68rem] leading-[1.19] tracking-[-0.015em]">{story.title}</Title>
           <p className="muted mt-3 max-w-[60ch]">{story.text}</p>
           <CMSLink link={story.link} variant="text" className="mt-2" />
         </article>
