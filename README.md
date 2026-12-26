@@ -25,7 +25,7 @@ mesin pencari, dan pengalihan alamat WordPress lama di `next.config.ts` hanya ja
 | `src/blocks` | Satu folder per blok. `RenderBlocks.tsx` memetakan `blockType` ke komponen |
 | `src/heros` | Hero `home` dan `page` |
 | `src/Header`, `src/Footer` | Menu dan footer |
-| `src/content` | Isi sementara: `site.ts`, `pages.ts`, `media.ts`, `posts.json`, `prose.json` |
+| `src/content` | Isi sementara: `site.ts`, `pages.ts`, `people.ts` (pimpinan dan pendidik), `media.ts`, `posts.json`, `prose.json` |
 | `src/lib/content.ts` | Satu-satunya pintu data |
 | `src/types/content.ts` | Bentuk data tiap blok |
 

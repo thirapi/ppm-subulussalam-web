@@ -9,6 +9,7 @@ import { Details } from './Details/Component'
 import { Feature } from './Feature/Component'
 import { Gallery } from './Gallery/Component'
 import { Highlight } from './Highlight/Component'
+import { Leaders } from './Leaders/Component'
 import { Letter } from './Letter/Component'
 import { Levels } from './Levels/Component'
 import { Milestone } from './Milestone/Component'
@@ -22,6 +23,7 @@ import { Split } from './Split/Component'
 import { Stack } from './Stack/Component'
 import { Statement } from './Statement/Component'
 import { Steps } from './Steps/Component'
+import { Teachers } from './Teachers/Component'
 import { Tour } from './Tour/Component'
 import { Wide } from './Wide/Component'
 import { WordLists } from './WordLists/Component'
@@ -38,6 +40,7 @@ const components: BlockMap = {
   feature: Feature,
   gallery: Gallery,
   highlight: Highlight,
+  leaders: Leaders,
   letter: Letter,
   levels: Levels,
   milestone: Milestone,
@@ -51,6 +54,7 @@ const components: BlockMap = {
   stack: Stack,
   statement: Statement,
   steps: Steps,
+  teachers: Teachers,
   tour: Tour,
   wide: Wide,
   wordLists: WordLists,

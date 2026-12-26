@@ -1,16 +1,17 @@
+import { Portrait } from '@/components/Portrait'
 import { RichText } from '@/components/RichText'
 import { Section } from '@/components/Section'
 import type { LetterBlock } from '@/types/content'
 
 /** Naskah panjang. Dengan kutipan, kalimat pentingnya menemani di kiri. */
-export function Letter({ content, pull, name, role, tone, anchor }: LetterBlock) {
+export function Letter({ content, pull, person, tone, anchor }: LetterBlock) {
   const body = (
     <div>
       <RichText data={content} className="text-lg md:text-[19px]" />
-      {name && (
+      {person && (
         <p className="mt-10 border-t-2 border-ink pt-5">
-          <span className="block font-serif text-2xl">{name}</span>
-          <span className="muted">{role}</span>
+          <span className="block font-serif text-2xl">{person.name}</span>
+          <span className="muted">{person.role}, Pondok Pesantren Modern Subulussalam</span>
         </p>
       )}
     </div>
@@ -19,9 +20,10 @@ export function Letter({ content, pull, name, role, tone, anchor }: LetterBlock)
     <Section tone={tone} anchor={anchor}>
       {pull ? (
         <div className="grid items-start gap-x-16 gap-y-10 lg:grid-cols-[5fr_7fr]">
-          <p data-reveal="" className="max-w-[22ch] font-serif text-[clamp(1.7rem,2.6vw,2.6rem)] leading-[1.16] tracking-[-0.018em] text-green lg:sticky lg:top-32">
-            {pull}
-          </p>
+          <div data-reveal="" className="lg:sticky lg:top-28">
+            {person && <Portrait person={person} sizes="300px" className="mb-7 w-[62vw] max-w-[300px]" />}
+            <p className="max-w-[22ch] font-serif text-[clamp(1.7rem,2.6vw,2.6rem)] leading-[1.16] tracking-[-0.018em] text-green">{pull}</p>
+          </div>
           {body}
         </div>
       ) : (

@@ -1,6 +1,7 @@
 import { ar, doc, h, p, quote, ul } from '@/lib/lexical'
 import type { CtaBlock, LexicalNode, Page, RelatedBlock } from '@/types/content'
 import { media } from './media'
+import { asatidz, direktur, ketua, pimpinan } from './people'
 import proseData from './prose.json'
 import { site, waUrl } from './site'
 
@@ -45,6 +46,7 @@ const cards = {
   makna: { link: { label: 'Makna santri', url: '/makna-santri' }, description: 'Arti kata santri dan tujuh motto yang dipegang.', media: media.mushala2 },
   ketua: { link: { label: 'Sambutan ketua yayasan', url: '/sambutan-ketua-yayasan' }, description: 'Elidawati Ali Oemar tentang amanah para pendiri.', media: media.gedung },
   direktur: { link: { label: 'Sambutan direktur', url: '/sambutan-direktur-pondok' }, description: 'Ifan Mulfiana tentang pesantren dan keluarga.', media: media.gerbang },
+  pendidik: { link: { label: 'Pimpinan dan pendidik', url: '/pendidik' }, description: 'Yang memimpin, mengajar, dan mendampingi santri.', media: media.bedahBuku },
   kurikulum: { link: { label: 'Kurikulum', url: '/akademik' }, description: 'Lima pilar yang menyusun pelajaran dan pembinaan.', media: media.labIpa },
   program: { link: { label: 'Program unggulan', url: '/program-unggulan' }, description: 'Dua belas program di asrama dan madrasah.', media: media.berbicara },
   keseharian: { link: { label: 'Kegiatan harian', url: '/kegiatan-harian' }, description: 'Jadwal santri dari pukul 03.50 sampai 22.00.', media: media.apel },
@@ -62,7 +64,7 @@ export const pages: Page[] = [
     title: 'Beranda',
     hero: {
       type: 'home',
-      heading: 'Tumbuh rabbani,\nmandiri, dan\nberprestasi',
+      heading: 'Tumbuh madani,\nmandiri, dan\nberprestasi',
       lead: 'Pondok pesantren berasrama untuk jenjang MTs dan MA di Lubuk Pandan, Padang Pariaman, Sumatera Barat.',
       media: media.halaqah,
       links: [
@@ -81,7 +83,7 @@ export const pages: Page[] = [
     layout: [
       {
         blockType: 'statement',
-        text: 'Mempersiapkan kader Islam berakhlak karimah dengan meluluskan santri yang bermental rabbani, mandiri, dan berprestasi',
+        text: 'Mempersiapkan kader Islam berakhlak karimah dengan meluluskan santri yang bermental madani, mandiri, dan berprestasi',
         link: { label: 'Visi dan misi pondok', url: '/visi-dan-misi' },
       },
       {
@@ -481,19 +483,29 @@ export const pages: Page[] = [
   {
     slug: 'sambutan-ketua-yayasan',
     title: 'Sambutan ketua yayasan',
-    hero: { type: 'page', heading: 'Menjaga api perjuangan', person: { name: 'Elidawati Ali Oemar', role: 'Ketua Yayasan' }, media: media.gedung },
+    hero: { type: 'page', heading: 'Menjaga api perjuangan', person: ketua, media: media.gedung },
     layout: [
-      { blockType: 'letter', content: doc(...paras('sambutan-ketua-yayasan', 3, 11)), pull: 'Bukan sekadar menjaga bangunan fisik, tetapi menjaga api perjuangan', name: 'Elidawati Ali Oemar', role: 'Ketua Yayasan Pondok Pesantren Modern Subulussalam' },
-      { blockType: 'related', tone: 'tint', heading: 'Baca juga', items: [cards.direktur, cards.sejarah, cards.visi] },
+      { blockType: 'letter', content: doc(...paras('sambutan-ketua-yayasan', 3, 11)), pull: 'Bukan sekadar menjaga bangunan fisik, tetapi menjaga api perjuangan', person: ketua },
+      { blockType: 'related', tone: 'tint', heading: 'Baca juga', items: [cards.direktur, cards.pendidik, cards.sejarah] },
     ],
   },
   {
     slug: 'sambutan-direktur-pondok',
     title: 'Sambutan direktur',
-    hero: { type: 'page', heading: 'Pesantren, keluarga,\ndan masyarakat', person: { name: 'Ifan Mulfiana', role: 'Direktur Perguruan' }, media: media.gerbang },
+    hero: { type: 'page', heading: 'Pesantren, keluarga,\ndan masyarakat', person: direktur, media: media.gerbang },
     layout: [
-      { blockType: 'letter', content: doc(...paras('sambutan-direktur-pondok', 1, 7)), pull: 'Membentuk generasi unggul membutuhkan sinergi antara pesantren, keluarga, dan masyarakat', name: 'Ifan Mulfiana', role: 'Direktur Perguruan, Pondok Pesantren Modern Subulussalam' },
-      { blockType: 'related', tone: 'tint', heading: 'Baca juga', items: [cards.ketua, cards.makna, cards.kurikulum] },
+      { blockType: 'letter', content: doc(...paras('sambutan-direktur-pondok', 1, 7)), pull: 'Membentuk generasi unggul membutuhkan sinergi antara pesantren, keluarga, dan masyarakat', person: direktur },
+      { blockType: 'related', tone: 'tint', heading: 'Baca juga', items: [cards.ketua, cards.pendidik, cards.kurikulum] },
+    ],
+  },
+  {
+    slug: 'pendidik',
+    title: 'Pimpinan dan pendidik',
+    hero: { type: 'page', heading: 'Pimpinan dan\npendidik', lead: 'Mereka yang memimpin, mengajar, dan mendampingi santri di madrasah dan asrama.', media: media.bedahBuku },
+    layout: [
+      { blockType: 'leaders', heading: 'Pimpinan pondok', leads: [ketua, direktur], others: pimpinan },
+      { blockType: 'teachers', tone: 'tint', heading: 'Ustadz dan ustadzah', people: asatidz },
+      { blockType: 'related', heading: 'Kenali cara kami mendidik', items: [cards.kurikulum, cards.program, cards.keseharian] },
     ],
   },
   {

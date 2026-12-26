@@ -117,12 +117,15 @@ export type DetailsBlock = Base & {
   intro?: string
   rows: { label: string; value: string; link?: LinkField }[]
 }
+export type Person = { name: string; role: string; photo?: Media; bio?: string; link?: LinkField }
+export type LeadersBlock = Base & { blockType: 'leaders'; heading: string; intro?: string; leads: Person[]; others?: Person[] }
+export type TeachersBlock = Base & { blockType: 'teachers'; heading: string; intro?: string; people: Person[] }
 export type LetterBlock = Base & {
   blockType: 'letter'
   content: RichText
   pull?: string
-  name?: string
-  role?: string
+  /** Penulis naskah: fotonya di samping kutipan, namanya di akhir. */
+  person?: Person
 }
 export type GalleryBlock = Base & { blockType: 'gallery'; heading?: string; intro?: string; images: Media[] }
 export type CtaBlock = Base & {
@@ -202,6 +205,8 @@ export type Block =
   | StepsBlock
   | DetailsBlock
   | LetterBlock
+  | LeadersBlock
+  | TeachersBlock
   | GalleryBlock
   | CtaBlock
 
